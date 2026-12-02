@@ -36,3 +36,15 @@ Owner: `local-network`. Fix is on `feat/dips-studio-local-integration`.
 - Generate P-256 keys and preserve valid matching pairs. Replace incompatible local test keys.
 - Four key regressions passed. Seeded-wallet sign-in, session restore, and logout passed through the local HTTP routes.
 - The notification router is absent. An unseeded account's first login still fails during its welcome notification. Seeding avoids that onboarding path. Notification reads also fail.
+
+## Extended local session recovery
+
+Owner: `local-network`. Fixes are on `feat/dips-studio-local-integration`.
+
+- The chain reached the 4 GB limit during a longer UI session and exited with OOM status. Offers then used stale chain time and expired.
+- Raise the local limit to 16 GB and mine every five seconds. History still grows. Stop the stack when idle.
+- Dipper also lacked the token for IISA's authenticated `/dips-indexers` route. Its retry worker received HTTP 401.
+- Set Dipper's existing `iisa.push_token` to the local scoring token. A regression checks both ends.
+- The saved chain recovered without a reset. The request retried automatically after its rejection delay.
+
+The existing `test` deployment then reached on-chain acceptance, healthy sync, and advancing gateway results. All 65 Python regressions passed.

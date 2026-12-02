@@ -195,7 +195,8 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(service['stop_signal'], 'SIGTERM', name)
             self.assertEqual(service['stop_grace_period'], '120s' if name == 'chain' else '30s')
         self.assertEqual(result['services']['chain']['healthcheck']['start_period'], '180s')
-        self.assertEqual(result['services']['chain']['mem_limit'], '4g')
+        self.assertEqual(result['services']['chain']['mem_limit'], '16g')
+        self.assertIn('--block-time=5', result['services']['chain']['entrypoint'])
         for name in SHARED_LAUNCHERS:
             service = result['services'][name]
             self.assertNotIn('/opt/dips-runtime.sh', service.get('entrypoint', []))

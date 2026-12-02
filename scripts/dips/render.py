@@ -39,8 +39,8 @@ def render(base):
     services['chain']['environment'] = {'FORK_RPC_URL': ''}
     services['chain']['healthcheck']['start_period'] = '180s'
     # Saved historical state needs more memory to reload than to mine.
-    services['chain']['mem_limit'] = '4g'
-    services['chain']['entrypoint'] = ['anvil','--host=0.0.0.0','--chain-id=1337','--base-fee=0','--block-time=1','--preserve-historical-states','--state','/data/anvil-state.json']
+    services['chain']['mem_limit'] = '16g'
+    services['chain']['entrypoint'] = ['anvil','--host=0.0.0.0','--chain-id=1337','--base-fee=0','--block-time=5','--preserve-historical-states','--state','/data/anvil-state.json']
     services['victorialogs'] = {'image':'victoriametrics/victoria-logs:v1.52.0','command':['-retentionPeriod=1d']}
     services['graph-contracts']['environment'] = {'FORK_RPC_URL': ''}
     services['graph-contracts']['build'] = {'context': str(ROOT/'containers/core/graph-contracts'), 'dockerfile': 'Dockerfile', 'args': {'CONTRACTS_COMMIT': versions['contracts']['revision']}}

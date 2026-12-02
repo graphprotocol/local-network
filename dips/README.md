@@ -41,7 +41,7 @@ IISA runs its selection service and scoring job. With limited local traffic and 
 - Python 3.10 or later and Git.
 - Access to the repositories in [versions.json](versions.json).
 - Access to Studio's private npm packages. Set `STUDIO_NPMRC_PATH` to an existing npm configuration file.
-- Free local service ports. Use `scripts/dips/compose.sh config` to inspect the complete port list. Builds also need substantial free disk space. The chain alone has a 4 GB memory limit for saved-history reloads.
+- Free local service ports. Use `scripts/dips/compose.sh config` to inspect the complete port list. Builds also need substantial free disk space. The chain alone has a 16 GB memory limit for retained history and saved-state reloads.
 
 The scripts create detached source copies in `.dips/sources`. They do not switch or modify sibling checkouts.
 Source validation rejects tracked edits and unexpected untracked files. Known build outputs and the generated Studio test keys are allowed.
@@ -75,7 +75,7 @@ Run `node scripts/dips/verify-login.cjs` to test seeded-wallet sign-in, session 
 The restart check covers a controlled chain restart. It does not prove consistency after a power loss or host crash. After a crash, use a fresh smoke deployment. Old database and cache records can outlive restored chain state.
 
 The smoke test creates a new version and agreement on each run. Reset this test environment when you need clean state.
-The chain mines continuously and stores historical state. Monitor disk use and stop the stack when idle.
+The chain mines every five seconds and stores historical state. Memory use grows with history. Monitor disk use and stop the stack when idle.
 
 ```bash
 # Inspect only this test environment.

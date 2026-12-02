@@ -72,3 +72,10 @@ Four key regressions passed. An HTTP test passed nonce issuance, signed login, s
 The test removed that wallet's account afterward. This does not test the browser wallet extension.
 The local stack remains active for user testing. The earlier shutdown record above describes the integration run.
 The notification router is absent. Unseeded first-login onboarding and notification reads still fail.
+
+## Deployment recovery follow-up
+
+The extended UI session reached the 4 GB chain limit. The chain exited, and the first `test` agreement expired.
+The local configuration now permits 16 GB and mines every five seconds. Dipper also uses the required token for IISA pool reads.
+The saved chain recovered, and Dipper retried automatically. The existing deployment reached on-chain acceptance and healthy sync. Gateway results advanced on the canonical chain.
+All 65 Python regressions passed. History still grows, so stop the stack when idle.

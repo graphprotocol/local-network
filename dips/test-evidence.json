@@ -506,5 +506,38 @@
     "keyRegressionTestsPassed": 4,
     "fix": "Generate matching P-256 keys for ES256; replace incompatible local test keys",
     "notificationRouter": "absent; unseeded onboarding and notification reads fail"
+  },
+  "deploymentRecoveryFollowUp": {
+    "id": 2,
+    "label": "local-20261202-135827",
+    "deploymentId": "Qmbyx9kiUkBQseoagcrVMHFSqouysBVo3f6fiUbsFPBYYB",
+    "indexingMode": "dips",
+    "agreements": [
+      {
+        "id": "0xfdf0129173aebd585283d7d089f1a320",
+        "indexer": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+        "allocationId": "0x6a8ddda524c7cb2f3e6d1dddfd6036aa0252297c"
+      }
+    ],
+    "indexerStatus": [
+      {
+        "subgraph": "Qmbyx9kiUkBQseoagcrVMHFSqouysBVo3f6fiUbsFPBYYB",
+        "health": "healthy",
+        "synced": true,
+        "paused": false
+      }
+    ],
+    "gatewayTicks": [
+      {
+        "id": "latest",
+        "block": "3276"
+      }
+    ],
+    "verifiedAt": "2026-12-02T14:08:42.399921+00:00",
+    "chainMemoryLimit": "16g",
+    "blockIntervalSeconds": 5,
+    "iisaPoolAuthentication": "configured and automatic retry succeeded",
+    "pythonRegressionTestsPassed": 65,
+    "note": "Earlier 4 GB limit failed in an extended session. Saved history recovered; this is not general abrupt-crash consistency proof."
   }
 }

@@ -42,6 +42,13 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(events['topics'],[d['event_streaming_config']['kafka']['topic']])
         self.assertEqual(json.loads(s['DIPS_REQUESTER_ADDRESSES'])['eip155:1337'],request['requested_by'])
 
+    def test_dipper_authenticates_iisa_pool_reads(self):
+        d,_=configure.configuration(self.h,self.s,self.i,self.env)
+        from test_orchestration import baseline
+        services=render.render(baseline())['services']
+        self.assertEqual(d['iisa']['push_token'],services['iisa']['environment']['IISA_PUSH_TOKEN'])
+        self.assertTrue(d['iisa']['push_token'])
+
     def test_observations_use_the_same_payments_deployment(self):
         d,s=configure.configuration(self.h,self.s,self.i,self.env)
         self.assertEqual(d['chain_listener']['subgraph_endpoint'],d['indexer_urls']['subgraph_endpoint'])

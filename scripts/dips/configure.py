@@ -43,7 +43,7 @@ def configuration(horizon, service, issuance, env):
         'chain_listener': {'enabled': True, 'subgraph_endpoint': payments, 'chain_id': 1337, 'poll_interval': 2,
                            'bypass_chain_clock_defenses': True},
         'chain_client': {'enabled': True, 'providers': ['http://chain:8545']},
-        'iisa': {'endpoint': 'http://iisa:8080', 'request_timeout': 30, 'connect_timeout': 10, 'max_retries': 3},
+        'iisa': {'push_token': 'local-dips-scoring-token', 'endpoint': 'http://iisa:8080', 'request_timeout': 30, 'connect_timeout': 10, 'max_retries': 3},
         'expiration': {'enabled': True, 'interval': 10},
         'reassignment': {'enabled': True, 'interval': 60, 'min_request_age': 10, 'top_up_interval': 10},
         'request_chain_check': {'enabled': True, 'ipfs_url': 'http://ipfs:5001', 'timeout': 30},
