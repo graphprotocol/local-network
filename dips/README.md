@@ -93,6 +93,22 @@ scripts/dips/compose.sh down --volumes
 
 Do not use the baseline `just reset` command for this setup.
 
+## Seed a wallet account
+
+After the first setup, start the local stack with `scripts/dips/resume.sh`.
+Run this command from the repository root. Replace the example with your public wallet address.
+
+```bash
+scripts/dips/seed-user.sh 0x1234567890123456789012345678901234567890
+```
+
+The command creates a local Studio account with the standard deploy key and notification settings.
+Repeated runs keep the existing account and deploy key. The command prints only the account ID and address.
+It needs the local database and the built Studio image. It does not start services or provision contracts.
+
+Open `http://localhost:5000` and sign in with that wallet. Seeding does not bypass wallet authentication.
+It does not fund the wallet, create projects, or transfer the smoke-test project.
+
 ## Configuration
 
 | Item                         | Local value                          |
@@ -124,7 +140,7 @@ The gateway uses the unpublished-only discovery feature branch. That fix is need
 
 Studio uses its supported local options: `ENVIRONMENT=local`, `DIPS_LOCAL_TESTING_ENABLED=true`, and `DIPS_LOCAL_INDEXER_STATUS_URL=http://indexer-service:7601/status`.
 These options permit chain 1337 events and this exact private status URL. Staging and production ignore them.
-There is no separate Studio patch. The Studio commit is currently local. Source preparation can fetch it from the sibling checkout.
+There is no separate Studio patch. Source preparation can use the sibling checkout or fetch the pinned Studio revision from upstream.
 
 Dipper's local settings permit private indexer URLs and bypass its wall-clock checks. Keep these settings in this local environment.
 
