@@ -27,3 +27,12 @@ Owner: `local-network`. No new PR submitted. These fixes apply to the combined S
 | Operator authorization used the wrong parameter order.   | The shared launcher reversed the verifier and operator parameters.                   | Match the Horizon ABI. Fresh agreement acceptance passed with the pinned contracts.                                                |
 
 Studio router/proxy shutdown and full browser/lifecycle tests remain separate checks. See `dips/test-evidence.md` for current results and limits.
+
+## Local Studio sign-in follow-up
+
+Owner: `local-network`. Fix is on `feat/dips-studio-local-integration`.
+
+- Seeded wallet sign-in failed because setup generated RSA keys. Studio requires ES256.
+- Generate P-256 keys and preserve valid matching pairs. Replace incompatible local test keys.
+- Four key regressions passed. Seeded-wallet sign-in, session restore, and logout passed through the local HTTP routes.
+- The notification router is absent. An unseeded account's first login still fails during its welcome notification. Seeding avoids that onboarding path. Notification reads also fail.

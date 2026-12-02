@@ -64,3 +64,11 @@ No contract or database initialization ran during recovery or full runtime resum
 The stack is stopped. Containers, volumes, and isolated sources remain available.
 Use `scripts/dips/resume.sh` to resume. Use the ordered checks in [README.md](README.md) to repeat validation.
 The earlier project's volumes also remain intact. Do not run both projects on the same host ports.
+
+## Sign-in follow-up
+
+The later UI test found an RSA/ES256 mismatch in the local key generator. The fix now generates the required P-256 pair.
+Four key regressions passed. An HTTP test passed nonce issuance, signed login, session restore, and logout for a seeded temporary wallet.
+The test removed that wallet's account afterward. This does not test the browser wallet extension.
+The local stack remains active for user testing. The earlier shutdown record above describes the integration run.
+The notification router is absent. Unseeded first-login onboarding and notification reads still fail.

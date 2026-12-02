@@ -69,7 +69,8 @@ The npm configuration stays in a read-only mount during installation. Do not add
 Run the checks in the order shown. They update the same evidence file. Do not run them concurrently.
 Each check records its run ID and status. A failed or interrupted check cannot retain a passing result for that stage.
 Run `python3 -B -m unittest discover -s scripts/dips -p 'test_*.py'` for configuration, isolation, and verification regression tests.
-Run `node scripts/dips/test_seed_user.cjs` for seed tests after Studio dependencies are installed.
+Run `node scripts/dips/test_seed_user.cjs` and `node scripts/dips/test_studio_keys.cjs` after Studio dependencies are installed.
+Run `node scripts/dips/verify-login.cjs` to test seeded-wallet sign-in, session restore, and logout over HTTP. It removes its temporary account afterward.
 
 The restart check covers a controlled chain restart. It does not prove consistency after a power loss or host crash. After a crash, use a fresh smoke deployment. Old database and cache records can outlive restored chain state.
 
@@ -111,6 +112,7 @@ It needs the local database and the built Studio image. It does not start servic
 
 Open `http://localhost:5000` and sign in with that wallet. Seeding does not bypass wallet authentication.
 It does not fund the wallet, create projects, or transfer the smoke-test project.
+Local session keys use ES256. Setup preserves a valid pair and replaces incompatible test keys. After a key change, restart the API and UI.
 
 ## Configuration
 
@@ -154,6 +156,7 @@ Dipper's local settings permit private indexer URLs and bypass its wall-clock ch
 - The Studio scenario uses one indexer. Samuel's extra-indexer tools remain available for the baseline stack. Their use with this isolated Studio setup and a target of three still needs validation.
 - Browser login, publication, archival, deletion, and shared-target changes need separate tests. Controlled chain restart recovery passed.
 - Studio deployment-router and query-proxy still require forced shutdown after the timeout. The escrow manager exits with code 1. Chain and database shutdown passed.
+- The notification router is absent. Notification reads and unseeded first-login onboarding fail. Use the seed command before sign-in.
 - Billing, Safe, and Infura settings are local placeholders. These integrations are outside this test.
 - Independent reviewers inspected the setup and verification scripts. See the evidence report for findings, fixes, and validation limits.
 

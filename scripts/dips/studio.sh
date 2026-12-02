@@ -4,20 +4,8 @@ source /opt/config/dips-studio.env
 cd /app
 case "${1:?Studio component required}" in
   migrate)
-    # The local bundled API resolves its test keys from packages/keys.
-    # Generate a dedicated pair for this isolated checkout.
-    node --input-type=module -e '
-      import { generateKeyPairSync } from "node:crypto";
-      import { mkdirSync, existsSync, writeFileSync } from "node:fs";
-      const dir="/app/packages/keys";
-      mkdirSync(dir,{recursive:true});
-      if (!existsSync(dir+"/test-private.pem")) {
-        const {privateKey,publicKey}=generateKeyPairSync("rsa",{modulusLength:2048,
-          privateKeyEncoding:{type:"pkcs8",format:"pem"},publicKeyEncoding:{type:"spki",format:"pem"}});
-        writeFileSync(dir+"/test-private.pem",privateKey,{mode:0o600});
-        writeFileSync(dir+"/test-public.pem",publicKey);
-      }
-    '
+    # The API requires ES256 keys. Reuse a valid pair across restarts.
+    node /opt/dips/studio-keys.cjs
     cd packages/shared; exec bun run db:setup ;;
   seed-user) shift; exec bun /opt/dips/seed-user.cjs "$@" ;;
   api) cd packages/api; exec node . ;;

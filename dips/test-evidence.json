@@ -494,5 +494,17 @@
     "billing, Safe, Infura and production funding configuration untested",
     "separate baseline just up not executed"
   ],
-  "recordedAt": "2026-12-02T05:20:43.626399+00:00"
+  "recordedAt": "2026-12-02T05:20:43.626399+00:00",
+  "loginFollowUp": {
+    "status": "pass",
+    "testedAt": "2026-12-02T13:12:45.539Z",
+    "nonce": "pass",
+    "signedLogin": "pass",
+    "sessionRestore": "pass",
+    "logout": "pass",
+    "browserWalletUi": "not tested",
+    "keyRegressionTestsPassed": 4,
+    "fix": "Generate matching P-256 keys for ES256; replace incompatible local test keys",
+    "notificationRouter": "absent; unseeded onboarding and notification reads fail"
+  }
 }
