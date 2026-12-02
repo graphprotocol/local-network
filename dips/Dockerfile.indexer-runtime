@@ -1,0 +1,3 @@
+FROM local-network-dips-indexer-service:base
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl jq && rm -rf /var/lib/apt/lists/*
+ENTRYPOINT ["bash", "/opt/dips/indexer-service.sh"]

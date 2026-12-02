@@ -1,0 +1,4 @@
+type Tick @entity(immutable: false) {
+  id: ID!
+  block: BigInt!
+}

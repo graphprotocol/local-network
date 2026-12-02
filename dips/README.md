@@ -1,0 +1,139 @@
+# Studio DIPS local test
+
+This setup uses a local chain, local contracts, and isolated service data. It does not use staging or production.
+
+Use the `feat/dips-studio-local-integration` branch. The baseline `just up` setup remains separate.
+
+## Scope
+
+The test covers this flow:
+
+```mermaid
+sequenceDiagram
+    participant CLI as Graph CLI
+    participant Studio as Studio router and cron
+    participant Kafka as Redpanda
+    participant Dipper
+    participant IISA
+    participant Indexer as Indexer service and agent
+    participant Chain as Local contracts
+    participant GraphNode as Graph Node
+    participant Gateway
+    CLI->>Studio: Deploy an unpublished version
+    Studio->>Kafka: Propose one indexing agreement
+    Kafka->>Dipper: Consume indexing request
+    Dipper->>IISA: Select an indexer
+    Dipper->>Indexer: Send signed agreement proposal
+    Dipper->>Chain: Submit offer through agreement manager
+    Indexer->>Chain: Start allocation and accept agreement
+    Indexer->>GraphNode: Start indexing
+    Gateway->>Indexer: Query deployment with local API key
+    Indexer->>Chain: Collect indexing fees
+```
+
+IISA runs its real selection service with synthetic scores for one indexer. The test does not validate production score collection.
+
+## Requirements
+
+- Docker with Compose and BuildKit.
+- Python 3.10 or later and Git.
+- Access to the repositories in [versions.json](versions.json).
+- Access to Studio's private npm packages. Set `STUDIO_NPMRC_PATH` to an existing npm configuration file.
+- Free local service ports. Use `scripts/dips/compose.sh config` to inspect the complete port list. Builds also need substantial free disk space.
+
+The scripts create detached source copies in `.dips/sources`. They do not switch or modify sibling checkouts.
+Source validation rejects tracked edits and unexpected untracked files. Known build outputs and the generated Studio test keys are allowed.
+
+## Run
+
+Run these commands from the repository root:
+
+```bash
+export STUDIO_NPMRC_PATH="$HOME/.npmrc"
+scripts/dips/build.sh
+scripts/dips/up.sh
+python3 scripts/dips/smoke.py
+python3 scripts/dips/verify-serving.py
+python3 scripts/dips/verify-feedback.py
+python3 scripts/dips/verify-restart.py
+```
+
+The npm configuration stays in a read-only mount during installation. Do not add private credentials to `.env` or this repository.
+
+`smoke.py` seeds a local Studio project and deploys a new manifest through Studio. It checks DIPS mode, on-chain acceptance, and indexed data.
+
+`verify-serving.py` checks a query through the gateway and an actual indexing payment. The gateway uses the static test key from `.env`. Studio API-key creation is not part of this test. Results go to `.dips/smoke-result.json`.
+
+Run the checks in the order shown. They update the same evidence file. Do not run them concurrently.
+Each check records its run ID and status. A failed or interrupted check cannot retain a passing result for that stage.
+Run `python3 -B -m unittest discover -s scripts/dips -p 'test_*.py'` for configuration, isolation, and verification regression tests.
+
+The restart check covers a controlled chain restart. It does not prove consistency after a power loss or host crash. After a crash, use a fresh smoke deployment. Old database and cache records can outlive restored chain state.
+
+The smoke test creates a new version and agreement on each run. Reset this test environment when you need clean state.
+The chain mines continuously and stores historical state. Monitor disk use and stop the stack when idle.
+
+```bash
+# Inspect only this test environment.
+scripts/dips/compose.sh ps --all
+scripts/dips/compose.sh logs --tail=100 dipper indexer-agent studio-dips-consumer
+
+# Stop services when idle. Keep containers and data.
+scripts/dips/compose.sh stop
+
+# Resume existing containers without contract provisioning.
+scripts/dips/resume.sh
+
+# Remove containers. Keep their data.
+scripts/dips/compose.sh down
+
+# Remove only this test environment's data.
+scripts/dips/compose.sh down --volumes
+```
+
+Do not use the baseline `just reset` command for this setup.
+
+## Configuration
+
+| Item                         | Local value                          |
+| ---------------------------- | ------------------------------------ |
+| Compose project              | `local-network-dips`                 |
+| Protocol and source chain    | `eip155:1337` / `hardhat`            |
+| Studio UI                    | `http://localhost:5000`              |
+| Studio API                   | `http://localhost:14000/graphql`     |
+| Deployment router            | `http://localhost:4001/deploy`       |
+| Gateway                      | `http://localhost:17700/api`         |
+| Graph Node query endpoint    | `http://localhost:18000`             |
+| Graph Node status endpoint   | `http://localhost:18030/graphql`     |
+| Local chain                  | `http://localhost:8545`              |
+| Dipper admin RPC             | `http://localhost:19000`             |
+| Development agreement target | `1`                                  |
+| Published agreement target   | `3`. this setup has only one indexer |
+
+All published container ports bind to `127.0.0.1`. Containers use service names and internal ports.
+The scripts require a local Unix Docker socket and reject remote Docker endpoints. The local gateway omits the external x402 payment route.
+Docker init forwards signals and reaps child processes. Runtime services use SIGTERM. The chain receives 120 seconds to save state. Other services receive 30 seconds.
+
+[versions.json](versions.json) locks the DIPS source commits. Other runtime images and tools use the baseline `.env` and Dockerfiles. The DIPS renderer ignores shell overrides for baseline fixture variables. It also ignores `.env.local` and forces an unforked chain.
+
+[configure.py](../scripts/dips/configure.py) generates Studio and Dipper settings from deployed contract addresses. Dipper uses a separate local signer. The agreement manager receives 10,000 local GRT from the fixture account. This tests agreement payment, not production issuance funding.
+
+The indexer keeps the network, payments, and block-oracle subgraphs active through `--offchain-subgraphs`. No script publishes or directly deploys the smoke subgraph on Graph Node.
+
+The gateway uses the unpublished-only discovery feature branch. That fix is needed for this empty network, even if production already has published subgraphs.
+
+Studio uses its supported local options: `ENVIRONMENT=local`, `DIPS_LOCAL_TESTING_ENABLED=true`, and `DIPS_LOCAL_INDEXER_STATUS_URL=http://indexer-service:7601/status`.
+These options permit chain 1337 events and this exact private status URL. Staging and production ignore them.
+There is no separate Studio patch. The Studio commit is currently local. Source preparation can fetch it from the sibling checkout.
+
+Dipper's local settings permit private indexer URLs and bypass its wall-clock checks. Keep these settings in this local environment.
+
+## Known gaps
+
+- One indexer cannot satisfy a published target of three. Add two distinct indexer identities and services before testing full published capacity.
+- Browser login, publication, archival, deletion, and shared-target changes need separate tests. Controlled chain restart recovery passed.
+- Studio deployment-router and query-proxy still require forced shutdown after the timeout. The escrow manager exits with code 1. Chain and database shutdown passed.
+- Billing, Safe, and Infura settings are local placeholders. These integrations are outside this test.
+- Independent reviewers inspected the setup and verification scripts. See the evidence report for findings, fixes, and validation limits.
+
+See [test-evidence.md](test-evidence.md) for executed checks and remaining limits.

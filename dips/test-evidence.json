@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "runId": "49d01963-8430-4472-b2ef-25166151b826",
+  "startedAt": "2026-12-02T03:53:17.469154+00:00",
+  "stages": {
+    "smoke": {
+      "status": "pass",
+      "startedAt": "2026-12-02T03:53:17.469173+00:00",
+      "finishedAt": "2026-12-02T03:54:16.304204+00:00"
+    },
+    "serving": {
+      "status": "pass",
+      "startedAt": "2026-12-02T04:05:19.252002+00:00",
+      "finishedAt": "2026-12-02T04:05:22.343910+00:00"
+    },
+    "feedback": {
+      "status": "pass",
+      "startedAt": "2026-12-02T04:05:22.396466+00:00",
+      "finishedAt": "2026-12-02T04:07:02.428171+00:00"
+    },
+    "restart": {
+      "status": "pass",
+      "startedAt": "2026-12-02T04:07:02.478295+00:00",
+      "finishedAt": "2026-12-02T04:07:29.013550+00:00"
+    }
+  },
+  "testedSources": {
+    "contracts": "f0bd90ae3726dbb013846a1791bcb669f0e22992",
+    "dipper": "503e330cf31754ccf09d5cebf567ef09cb316b60",
+    "indexer": "07c19968ddb6846e56c5d1e18a24fbd0c648f0af",
+    "indexer-rs": "8ccc7d0bad805376ef96ba28fd110cc57a69eebb",
+    "gateway-x": "c7525ae75cae163dcf61f5b8d04699d5facedc3e",
+    "indexing-payments-subgraph": "22bd8d747793200430d4eb2239f59e303e77948d",
+    "subgraph-dips-indexer-selection": "18450fd4ee05f1406a4fd0e600aa2348f3eb1798",
+    "graph-network-subgraph": "fd5b03bdc6078ec978a30b1f11a9c7f45ee2e33c",
+    "subgraph-studio": "b324f35989fdc729d1b42426a46dfffab54fd3df"
+  },
+  "chain": {
+    "chainId": 1337,
+    "checkpoint": {
+      "number": 22494,
+      "hash": "0x1fb7a2749a7dcb0e0b35e8d71420aeaf8d2cc7b57ea44e1210007bcf6c1f356e"
+    }
+  },
+  "subgraphService": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "deployment": "QmS51rpijoF9gmQQpcw2u4Us3Rsr35FyoRhnss9fEghoPQ",
+  "indexingMode": "dips",
+  "agreements": [
+    {
+      "id": "0x0aba7e4f2411a13daff298236d717b00",
+      "indexer": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+      "allocationId": "0xd8a05617d6f70648471e91df73c097c192fcfa04",
+      "tokensCollected": "0"
+    }
+  ],
+  "ticks": [
+    {
+      "id": "latest",
+      "block": "12963"
+    }
+  ],
+  "network": {
+    "activeSubgraphCount": 0,
+    "indexerAllocations": [
+      {
+        "id": "0xd8a05617d6f70648471e91df73c097c192fcfa04"
+      }
+    ]
+  },
+  "version": "v49d01963-8430-4472-b2ef-25166151b826",
+  "runtimeResume": {
+    "status": "pass",
+    "startedAt": "2026-12-02T03:59:53.076028+00:00",
+    "preUpdateStopExitCodes": {
+      "block-oracle": 137,
+      "chain": 0,
+      "dipper": 0,
+      "dips-config": 0,
+      "dips-contracts": 0,
+      "dips-indexer-ready": 0,
+      "dips-topics": 0,
+      "dips-volume-init": 0,
+      "gateway": 0,
+      "graph-contracts": 0,
+      "graph-node": 137,
+      "graph-tally-aggregator": 0,
+      "graph-tally-escrow-manager": 1,
+      "iisa": 0,
+      "iisa-fixture": 0,
+      "indexer-agent": 137,
+      "indexer-service": 0,
+      "ipfs": 137,
+      "payments-subgraph": 0,
+      "postgres": 0,
+      "redpanda": 0,
+      "studio-api": 0,
+      "studio-cron": 0,
+      "studio-deployment-router": 137,
+      "studio-dips-consumer": 0,
+      "studio-migrate": 0,
+      "studio-query-proxy": 137,
+      "studio-redis": 0,
+      "studio-ui": 139,
+      "subgraph-deploy": 0,
+      "tap-agent": 0,
+      "victorialogs": 0
+    },
+    "collectionProof": {
+      "transactionHash": "0x4b3955d427a752d3d5e3c8bc12fb920f26585e1be0b0b80d728495f0521cfe95",
+      "status": "0x1",
+      "blockNumber": 22612,
+      "blockHash": "0xe4ae62206410f89a7aa7338421bf3a74027d3a5d34a84fc19b4fd5bc57967cff",
+      "logIndex": 17,
+      "agreementId": "0x0aba7e4f2411a13daff298236d717b00",
+      "tokensCollected": "30864197592640",
+      "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "verifiedAt": "2026-12-02T04:01:02.717331+00:00"
+    },
+    "finishedAt": "2026-12-02T04:05:01.077484+00:00",
+    "runtimeServices": 22,
+    "unchangedInitializationJobs": 10,
+    "dockerInitEnabled": true
+  },
+  "gatewayTicks": [
+    {
+      "id": "latest",
+      "block": "22989"
+    }
+  ],
+  "servingBoundary": {
+    "number": 22986,
+    "hash": "0x1b00e53ee0bc7d1cfdfbf254874d1da9caf815bdc06630a7ddf6c5c2c47ff35a"
+  },
+  "payment": {
+    "id": "0x0aba7e4f2411a13daff298236d717b00",
+    "tokensCollected": "233410494294340",
+    "lastCollectionAt": "1796184249",
+    "collections": [
+      {
+        "id": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e11000000",
+        "tokensCollected": "63657407534820",
+        "transactionHash": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e",
+        "blockNumber": "22917"
+      },
+      {
+        "id": "0x4737acf172bc80a1d68e6c1538e5da1b6b57bb0b9870b34e100a5998c0ac78e911000000",
+        "tokensCollected": "28935185243100",
+        "transactionHash": "0x4737acf172bc80a1d68e6c1538e5da1b6b57bb0b9870b34e100a5998c0ac78e9",
+        "blockNumber": "22885"
+      },
+      {
+        "id": "0xcd6852132c4b04d3903c3e2405ac3be0cb75a7c88e6d8f013976fd1b9d0d8eec11000000",
+        "tokensCollected": "52083333437580",
+        "transactionHash": "0xcd6852132c4b04d3903c3e2405ac3be0cb75a7c88e6d8f013976fd1b9d0d8eec",
+        "blockNumber": "22810"
+      },
+      {
+        "id": "0xf0e014eeb1f7d68e40eb644049e46c26fcd4ccba4791b285ff8e88c6202de8fc11000000",
+        "tokensCollected": "33564814881996",
+        "transactionHash": "0xf0e014eeb1f7d68e40eb644049e46c26fcd4ccba4791b285ff8e88c6202de8fc",
+        "blockNumber": "22731"
+      },
+      {
+        "id": "0x268f9c7e653ffb5796cff2a57c9d791380212c7f4d61780845f69530078a221111000000",
+        "tokensCollected": "24305555604204",
+        "transactionHash": "0x268f9c7e653ffb5796cff2a57c9d791380212c7f4d61780845f69530078a2211",
+        "blockNumber": "22675"
+      },
+      {
+        "id": "0x4b3955d427a752d3d5e3c8bc12fb920f26585e1be0b0b80d728495f0521cfe9511000000",
+        "tokensCollected": "30864197592640",
+        "transactionHash": "0x4b3955d427a752d3d5e3c8bc12fb920f26585e1be0b0b80d728495f0521cfe95",
+        "blockNumber": "22612"
+      }
+    ]
+  },
+  "collectionProof": {
+    "transactionHash": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e",
+    "status": "0x1",
+    "blockNumber": 22917,
+    "blockHash": "0x4045d7e254f5ca451f6f8491185cf1f755770632732430b5bff270d1f035d801",
+    "logIndex": 17,
+    "agreementId": "0x0aba7e4f2411a13daff298236d717b00",
+    "tokensCollected": "63657407534820",
+    "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "verifiedAt": "2026-12-02T04:05:22.343223+00:00"
+  },
+  "studioObservation": {
+    "error": null,
+    "progress": [
+      {
+        "error": null,
+        "health": "healthy",
+        "paused": false,
+        "synced": true,
+        "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+        "entityCount": "2",
+        "latestBlock": "23078",
+        "chainHeadBlock": "23078"
+      }
+    ],
+    "requestId": "01a234e3-4aea-7f33-9a16-5d0675ae2dd7",
+    "agreements": [
+      {
+        "id": "0x0aba7e4f2411a13daff298236d717b00",
+        "status": "ACCEPTED_ON_CHAIN",
+        "ends_at": 18446744073709550000,
+        "deadline": 1796184239,
+        "indexer_id": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+        "indexer_url": "http://indexer-service:7601/",
+        "indexing_request_id": "01a234e3-4aea-7f33-9a16-5d0675ae2dd7"
+      }
+    ],
+    "eventError": null,
+    "eventEvidence": {
+      "state": "accepted",
+      "progress": [
+        {
+          "error": null,
+          "health": "healthy",
+          "paused": false,
+          "synced": true,
+          "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+          "entityCount": "2",
+          "latestBlock": "23078",
+          "chainHeadBlock": "23078"
+        }
+      ],
+      "timestamp": 1796183646996,
+      "agreements": [
+        {
+          "id": "0x0aba7e4f2411a13daff298236d717b00",
+          "url": "http://indexer-service:7601",
+          "payer": "0x720472c8ce72c2A2D711333e064ABD3E6BbEAdd3",
+          "endsAt": "18446744073709551615",
+          "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3"
+        }
+      ]
+    },
+    "requestStatus": "OPEN",
+    "observedTargetCount": 1
+  },
+  "indexerStatus": [
+    {
+      "subgraph": "QmS51rpijoF9gmQQpcw2u4Us3Rsr35FyoRhnss9fEghoPQ",
+      "health": "healthy",
+      "synced": true,
+      "paused": false,
+      "entityCount": "2",
+      "chains": [
+        {
+          "latestBlock": {
+            "number": "23079"
+          },
+          "chainHeadBlock": {
+            "number": "23078"
+          }
+        }
+      ]
+    }
+  ],
+  "feedbackFailures": [],
+  "observationMetadata": {
+    "observedAt": "2026-12-02T04:07:01.007+00:00",
+    "submittedAt": "2026-12-02T03:54:00.802017+00:00",
+    "submittedCount": 1,
+    "lastError": null,
+    "requestId": "01a234e3-4aea-7f33-9a16-5d0675ae2dd7"
+  },
+  "restart": {
+    "kind": "controlled",
+    "beforeHead": {
+      "number": 23080,
+      "hash": "0x052af4b007507ca572c9e1284db1902db8a7d2c12b8b72af6dc382b3f4f830af"
+    },
+    "historicalBlock": 23060,
+    "historicalHash": "0xdf40d6b93eda65e4791a2e98e05dd5a213d97aeabcc1be42ac17fdfe3ca93fd0",
+    "historicalBalance": "0x21e19d6c830ecea0600",
+    "postRestartBoundary": {
+      "number": 23082,
+      "hash": "0xff543bc7932b25d8e19a858ec352f1d42b242921307dd26e938d264d9f67682f"
+    },
+    "indexedAfterRestart": {
+      "id": "latest",
+      "block": "23084"
+    },
+    "indexedBlock": {
+      "number": 23084,
+      "hash": "0x744955d961f9cbbc9016773effb89668989f29f7b17e258d4d49c5d57c92e093"
+    },
+    "collectionProof": {
+      "transactionHash": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e",
+      "status": "0x1",
+      "blockNumber": 22917,
+      "blockHash": "0x4045d7e254f5ca451f6f8491185cf1f755770632732430b5bff270d1f035d801",
+      "logIndex": 17,
+      "agreementId": "0x0aba7e4f2411a13daff298236d717b00",
+      "tokensCollected": "63657407534820",
+      "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "verifiedAt": "2026-12-02T04:07:25.998133+00:00"
+    }
+  },
+  "finalStop": {
+    "finishedAt": "2026-12-02T04:08:56.191330+00:00",
+    "runningContainers": 0,
+    "volumesPreserved": true,
+    "exitCodes": {
+      "block-oracle": 143,
+      "chain": 0,
+      "dipper": 0,
+      "dips-config": 0,
+      "dips-contracts": 0,
+      "dips-indexer-ready": 0,
+      "dips-topics": 0,
+      "dips-volume-init": 0,
+      "gateway": 0,
+      "graph-contracts": 0,
+      "graph-node": 143,
+      "graph-tally-aggregator": 0,
+      "graph-tally-escrow-manager": 1,
+      "iisa": 143,
+      "iisa-fixture": 0,
+      "indexer-agent": 143,
+      "indexer-service": 0,
+      "ipfs": 0,
+      "payments-subgraph": 0,
+      "postgres": 0,
+      "redpanda": 0,
+      "studio-api": 0,
+      "studio-cron": 0,
+      "studio-deployment-router": 137,
+      "studio-dips-consumer": 0,
+      "studio-migrate": 0,
+      "studio-query-proxy": 137,
+      "studio-redis": 0,
+      "studio-ui": 143,
+      "subgraph-deploy": 0,
+      "tap-agent": 0,
+      "victorialogs": 0
+    },
+    "forcedKills": ["studio-deployment-router", "studio-query-proxy"],
+    "unexpectedExits": {
+      "graph-tally-escrow-manager": 1,
+      "studio-deployment-router": 137,
+      "studio-query-proxy": 137
+    }
+  },
+  "runtimeImages": {
+    "block-oracle": {
+      "imageId": "sha256:b366bf01e3d2fbdf0e67487ae6c704a65a4f09bbed1db33f17ef53cd2c080f7c",
+      "configuredImage": "local-network-dips-block-oracle"
+    },
+    "chain": {
+      "imageId": "sha256:e1dd26eb5394a7bad6fdd881bfc0d9b93be2d8e0c64f0c6ed0d54953e2dcbc6d",
+      "configuredImage": "local-network-dips-chain"
+    },
+    "dipper": {
+      "imageId": "sha256:c80ebddfaa0426b673af963c4dd090b5c18ca607eb43d914a510932bed5156d4",
+      "configuredImage": "local-network-dips-dipper:local"
+    },
+    "gateway": {
+      "imageId": "sha256:7734712932904c91a8cef293aa33ccbd75af2f2409d2ad442c751d49dd19e808",
+      "configuredImage": "local-network-dips-gateway"
+    },
+    "graph-node": {
+      "imageId": "sha256:9a5cf6e8b69e5a8f788018925da7974c393d09d14dc1c8d01e1b16193bf10521",
+      "configuredImage": "local-network-dips-graph-node"
+    },
+    "graph-tally-aggregator": {
+      "imageId": "sha256:7f8d474046c6163d2eca4c188776c77aed614124c417b7a12fa67e245f48b80b",
+      "configuredImage": "local-network-dips-graph-tally-aggregator"
+    },
+    "graph-tally-escrow-manager": {
+      "imageId": "sha256:6a988fc7d866a7432b1ca35d4c86c9f7084b13ead69765fe9a87ca5f6622a8c2",
+      "configuredImage": "local-network-dips-graph-tally-escrow-manager"
+    },
+    "iisa": {
+      "imageId": "sha256:f3e81d3c8596436f47a7f75ce10c34f0679f3dadb617d407845962aae605e817",
+      "configuredImage": "local-network-dips-iisa:local"
+    },
+    "indexer-agent": {
+      "imageId": "sha256:53bb465e3127536a76c8467b3971c1600a14c17f5f764dcd669e7f1c84645aa0",
+      "configuredImage": "local-network-dips-indexer-agent"
+    },
+    "indexer-service": {
+      "imageId": "sha256:6f16d346cb5a9b2490af6198117d1e93615fcf7e31993786f55eef63c01b5aaa",
+      "configuredImage": "local-network-dips-indexer-service"
+    },
+    "ipfs": {
+      "imageId": "sha256:1877e3657904a5ef5fbcc36fd72e929b336080c12fd1607199330bff4f71d420",
+      "configuredImage": "ipfs/kubo:v0.38.2"
+    },
+    "postgres": {
+      "imageId": "sha256:650b442ec4f71f47b92505de963bbc4054f8c7df0df30956aef30e27d7e4dea4",
+      "configuredImage": "postgres:17-alpine"
+    },
+    "redpanda": {
+      "imageId": "sha256:92956c7a7c17796e1bcdae56902bb13e6b7b966259387c2e26e5952378305237",
+      "configuredImage": "docker.redpanda.com/redpandadata/redpanda:v23.3.5"
+    },
+    "studio-api": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-cron": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-deployment-router": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-dips-consumer": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-query-proxy": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-redis": {
+      "imageId": "sha256:487efc0616382465781b8fdc3d6d1db449e6fd80ae23bf48432a2da6b6929908",
+      "configuredImage": "redis:7-alpine"
+    },
+    "studio-ui": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "tap-agent": {
+      "imageId": "sha256:ea876777ef28f3f260a467369233f8208248aa123af8c574acbf85f2fc162eff",
+      "configuredImage": "local-network-dips-tap-agent"
+    },
+    "victorialogs": {
+      "imageId": "sha256:cb1bce2cdb457a90949cf4d80dff83e49b5d12a188f8f46341f75b6ddef71a51",
+      "configuredImage": "victoriametrics/victoria-logs:v1.52.0"
+    }
+  },
+  "recordedAt": "2026-12-02T04:09:29.574698+00:00",
+  "validation": {
+    "focusedTests": 58,
+    "focusedTestsStatus": "pass",
+    "syntaxChecks": "pass",
+    "composeValidation": "pass",
+    "reviewers": 2,
+    "reviewStatus": "reviewed; no remaining blocking source findings",
+    "applicationBuilds": "reused existing artifacts; not rerun",
+    "priorStudioTests": {
+      "reportedPassed": 86,
+      "rerunInRecovery": false
+    }
+  },
+  "limits": [
+    "one indexer",
+    "synthetic IISA scores",
+    "static gateway API key",
+    "three-indexer publication untested",
+    "browser and lifecycle workflows untested",
+    "fresh provisioning not repeated after review fixes",
+    "abrupt-crash consistency unproven",
+    "collection proof does not test continued collection scheduling",
+    "Some application shutdowns are not graceful; see finalStop exit codes"
+  ]
+}

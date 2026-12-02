@@ -2,6 +2,8 @@
 
 A local Graph network for debugging & integration tests.
 
+For the current Studio DIPS integration, use the [isolated DIPS test setup](dips/README.md).
+
 ## Usage
 
 Requires Docker & Docker Compose v2.24+ and [just](https://github.com/casey/just).
