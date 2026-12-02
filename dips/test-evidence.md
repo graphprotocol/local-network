@@ -1,71 +1,66 @@
 # DIPS local test evidence
 
-Date: 2026-12-02. Branch: `feat/dips-studio-local-integration`. Base: `600a127`.
+Date: 2026-12-02. Branch: `feat/dips-studio-local-integration`.
+Base: `samuel/dips-dev-environment` at `7912f31`. The results below cover the combined setup.
 
-This report replaces the older run. It uses the source pins in [versions.json](versions.json), including Studio `b324f359`.
-No staging or production changes occurred. No changes were pushed.
+This report replaces the earlier run on `600a127`. It uses the source pins in [versions.json](versions.json), including Studio `b324f359`.
+No staging or production changes occurred.
 
 ## Current run
 
-- Run: `49d01963-8430-4472-b2ef-25166151b826`.
-- Deployment: `QmS51rpijoF9gmQQpcw2u4Us3Rsr35FyoRhnss9fEghoPQ`.
-- Agreement: `0x0aba7e4f2411a13daff298236d717b00`.
-- Collection transaction: `0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e`.
+- Run: `79d711ba-eff8-4fa0-90ac-c07358b2a99c`.
+- Deployment: `QmWrPFvHAszaq1ZFx7ZERAvefP9nwtFNadJTLHGVeCTZXK`.
+- Agreement: `0x39f266c2fd9cb594798f7112ca1a3981`.
+- Collection transaction: `0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d`.
 
-| Check                                                                            | Result                                                                               |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Configuration, Docker isolation, source validation, and verification regressions | 58 tests passed                                                                      |
-| Python parsing, shell syntax, JavaScript syntax, and Compose validation          | Passed                                                                               |
-| Studio deployment → cron → Kafka → Dipper → IISA → indexer                       | Passed                                                                               |
-| Accepted agreement, indexing, and active unpublished allocation                  | Passed                                                                               |
-| Gateway query                                                                    | Passed. returned data advanced beyond the live check boundary                        |
-| Indexing payment                                                                 | Passed. receipt and collection log match the current canonical chain                 |
-| Studio RPC observation and Kafka event feedback                                  | Passed. fresh observation matches this agreement, without observation errors         |
-| Indexer status through Studio and directly                                       | Passed. healthy, synced, and unpaused                                                |
-| Controlled chain restart                                                         | Passed. historical hashes, balance, contract code, and collection receipt survived   |
-| Indexing after restart                                                           | Passed. indexed blocks advanced beyond the post-restart boundary and match the chain |
-| Full-stack runtime resume                                                        | Passed. 22 services resumed and ten initialization start times stayed unchanged      |
-| Independent review                                                               | Two reviewers inspected the code and cross-reviewed the fixes                        |
-| Final state                                                                      | Stack stopped. containers, volumes, and isolated sources preserved                   |
+| Check                                                           | Result                                                                                                          |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Fresh contracts, databases, and subgraph deployment             | Passed in the separate `local-network-dips-samuel` project                                                      |
+| Samuel's issuance funding                                       | Configured 100 GRT/block: 94 to the rewards manager and 6 to the agreement manager. An indexing payment passed. |
+| Real IISA service and scorer                                    | Passed in supported degraded mode. Used real discovery and prices with equal quality scores.                    |
+| Studio deployment → cron → Kafka → Dipper → IISA → indexer      | Passed                                                                                                          |
+| Accepted agreement, indexing, and active unpublished allocation | Passed                                                                                                          |
+| Gateway query                                                   | Passed. Returned data advanced beyond the live check boundary.                                                  |
+| Indexing payment                                                | Passed. The receipt and collection log match the canonical local chain.                                         |
+| Studio RPC observation and Kafka feedback                       | Passed. A fresh observation matches this agreement and healthy indexer status.                                  |
+| Controlled chain restart                                        | Passed after the memory fix. History, balance, contract code, and payment proof survived.                       |
+| Indexing after restart                                          | Passed. New indexed blocks match the canonical chain.                                                           |
+| Full runtime stop and resume                                    | Passed. All 22 runtime services resumed. Eight initialization jobs kept their original start times.             |
+| Serving after full resume                                       | Passed. Gateway data advanced and the Studio UI returned HTTP 200.                                              |
+| Wallet seed                                                     | Passed. The canonical Studio seed creates verified test email and preserves account/key on repeat runs.         |
+| Regression checks                                               | 64 Python tests and six seed tests passed.                                                                      |
+| Syntax and configuration                                        | Python parsing, shell syntax, Compose validation, and diff checks passed.                                       |
+| Independent review                                              | Two reviewers inspected source changes and relevant callers. No remaining blocking source finding.              |
 
-[The JSON evidence](test-evidence.json) records source revisions, stage times, query results, observations, receipt proofs, restart checks, and shutdown exit codes.
-The payment check proves an existing collection on the current chain. It does not prove continued collection scheduling.
+[The JSON evidence](test-evidence.json) records source revisions, stage times, observations, receipt proofs, restart checks, and shutdown results.
+The test deployed through Studio. It did not directly deploy the fixture on Graph Node.
 
-## Review and execution fixes
+## Fixes from this run
 
-- Reject remote Docker endpoints and remote build overrides.
-- Reject unexpected source files before builds and checks. Permit only known build outputs and generated Studio test keys.
-- Remove the local gateway's external x402 route.
-- Use Docker init, explicit `exec`, SIGTERM, and shutdown grace periods.
-- Wait for runtime dependencies during resume. Completed initialization jobs cannot establish current dependency health.
-- Keep failed or interrupted checks from retaining successful stage evidence.
-- Require fresh Studio observations and the expected agreement identity.
-- Verify query advancement, canonical payment logs, and indexing after the restart boundary.
+- Reuse Samuel's contract deployment, subgraph deployment, scoring job, service launchers, and canonical Studio seed.
+- Remove duplicate launchers, synthetic score generation, and the separate contract funding script.
+- Wait for indexer registration in both discovery subgraphs before scoring.
+- Permit private indexer URLs only in the isolated local IISA configuration.
+- Supply the deployed issuance-allocator address to the network subgraph.
+- Correct the operator-authorization argument order to match the Horizon ABI.
+- Build the service and TAP agent from the same pinned Rust source.
+- Increase the local chain memory limit from 1 GB to 4 GB. Saved-history reload caused an OOM kill at 1 GB.
 
-The first runtime update exposed an indexer startup race. Direct health dependencies and ordered resume fixed it.
-The earlier stop recorded forced exits. Docker init and launcher fixes were applied before the final stop.
-Final stop still required SIGKILL for: `studio-deployment-router`, `studio-query-proxy`. These services do not have proven graceful shutdown. Other nonzero shutdown results: `graph-tally-escrow-manager` exited 1.
+The same chain volume recovered with the memory fix and used about 1.3 GB. A second controlled restart passed without intervention.
+No contract or database initialization ran during recovery or full runtime resume.
 
-## Recovery limits
+## Limits and remaining checks
 
-The initial recovered deployment also passed the original three checks. This report records the fresh run after stricter verification was added.
-No contract provisioning or database initialization job was rerun. Existing runtime images and built Studio artifacts were reused.
-A clean bootstrap was reported in the earlier session. It was not repeated after these review fixes.
+- One indexer. Three-indexer publication remains untested.
+- No GeoIP database or representative query traffic. Full IISA quality scoring remains untested.
+- Static gateway key. User API-key creation remains untested.
+- UI HTTP readiness passed. Browser wallet login and publication/archive/delete/transfer/shared-target flows remain untested.
+- Controlled restart does not prove consistency after an abrupt crash.
+- A canonical collection proves payment. It does not prove long-term collection scheduling.
+- Studio deployment-router and query-proxy still need SIGKILL at shutdown. The escrow manager exits with code 1. Full runtime resume passed despite these results.
+- Billing, Safe, Infura, and production funding configuration remain outside this local test.
+- The isolated setup passed. The separate baseline `just up` path was source-reviewed, not started in this run.
 
-One indexer and synthetic IISA scores cannot prove a published target of three or production indexer selection.
-The static gateway key does not test Studio API-key distribution. Browser login, publication, archive, delete, and shared-target workflows remain untested.
-Billing, Safe, Infura, and production issuance funding remain outside this test.
-
-A controlled restart is not a power-loss test. Pre-crash database and cache records are not proof of current on-chain state.
-The checks now bind evidence to the run's chain checkpoint and canonical collection receipt.
-
-## Earlier Studio validation
-
-The earlier session reported 86 focused Studio tests, package type checks, lint, formatting, dependency installation, and selected backend builds passing.
-This recovery session did not repeat those checks or run the full Studio gate.
-Studio commit `b324f359` remains local and unpushed. No further Studio patch was needed.
-
-## Resume
-
-From the local-network repository, run `scripts/dips/resume.sh`. It starts existing runtime containers and waits for health. It does not provision contracts.
-Stop the stack with `scripts/dips/compose.sh stop` when idle. Keep the volumes. The chain mines continuously while active.
+The stack is stopped. Containers, volumes, and isolated sources remain available.
+Use `scripts/dips/resume.sh` to resume. Use the ordered checks in [README.md](README.md) to repeat validation.
+The earlier project's volumes also remain intact. Do not run both projects on the same host ports.

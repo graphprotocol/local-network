@@ -15,4 +15,4 @@ export GRAPH_ALLOW_NON_DETERMINISTIC_FULLTEXT_SEARCH="true"
 unset GRAPH_NODE_CONFIG
 export IPFS="http://ipfs:${IPFS_RPC_PORT}"
 export POSTGRES_URL="postgresql://postgres:@${POSTGRES_HOST}:${POSTGRES_PORT}/graph_node_1"
-graph-node
+exec graph-node

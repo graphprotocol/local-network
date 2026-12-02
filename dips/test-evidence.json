@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "runId": "49d01963-8430-4472-b2ef-25166151b826",
-  "startedAt": "2026-12-02T03:53:17.469154+00:00",
+  "runId": "79d711ba-eff8-4fa0-90ac-c07358b2a99c",
+  "startedAt": "2026-12-02T05:05:20.071497+00:00",
   "stages": {
     "smoke": {
       "status": "pass",
-      "startedAt": "2026-12-02T03:53:17.469173+00:00",
-      "finishedAt": "2026-12-02T03:54:16.304204+00:00"
+      "startedAt": "2026-12-02T05:05:20.071516+00:00",
+      "finishedAt": "2026-12-02T05:06:12.369598+00:00"
     },
     "serving": {
       "status": "pass",
-      "startedAt": "2026-12-02T04:05:19.252002+00:00",
-      "finishedAt": "2026-12-02T04:05:22.343910+00:00"
+      "startedAt": "2026-12-02T05:06:30.698028+00:00",
+      "finishedAt": "2026-12-02T05:07:58.022370+00:00"
     },
     "feedback": {
       "status": "pass",
-      "startedAt": "2026-12-02T04:05:22.396466+00:00",
-      "finishedAt": "2026-12-02T04:07:02.428171+00:00"
+      "startedAt": "2026-12-02T05:11:16.007672+00:00",
+      "finishedAt": "2026-12-02T05:13:02.159155+00:00"
     },
     "restart": {
       "status": "pass",
-      "startedAt": "2026-12-02T04:07:02.478295+00:00",
-      "finishedAt": "2026-12-02T04:07:29.013550+00:00"
+      "startedAt": "2026-12-02T05:16:39.504045+00:00",
+      "finishedAt": "2026-12-02T05:17:00.273874+00:00"
     }
   },
   "testedSources": {
@@ -38,152 +38,69 @@
   "chain": {
     "chainId": 1337,
     "checkpoint": {
-      "number": 22494,
-      "hash": "0x1fb7a2749a7dcb0e0b35e8d71420aeaf8d2cc7b57ea44e1210007bcf6c1f356e"
+      "number": 854,
+      "hash": "0xab24a58e75d075184d88a96f3fbf5ec1a8d4b8e9da7deb097ce9f9b5e9f50963"
     }
   },
   "subgraphService": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
-  "deployment": "QmS51rpijoF9gmQQpcw2u4Us3Rsr35FyoRhnss9fEghoPQ",
+  "deployment": "QmWrPFvHAszaq1ZFx7ZERAvefP9nwtFNadJTLHGVeCTZXK",
   "indexingMode": "dips",
   "agreements": [
     {
-      "id": "0x0aba7e4f2411a13daff298236d717b00",
+      "id": "0x39f266c2fd9cb594798f7112ca1a3981",
       "indexer": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
-      "allocationId": "0xd8a05617d6f70648471e91df73c097c192fcfa04",
+      "allocationId": "0xdc071ee7fedd6d20d12ba261c81fa46cb9dba313",
       "tokensCollected": "0"
     }
   ],
   "ticks": [
     {
       "id": "latest",
-      "block": "12963"
+      "block": "905"
     }
   ],
   "network": {
     "activeSubgraphCount": 0,
     "indexerAllocations": [
       {
-        "id": "0xd8a05617d6f70648471e91df73c097c192fcfa04"
+        "id": "0xdc071ee7fedd6d20d12ba261c81fa46cb9dba313"
       }
     ]
   },
-  "version": "v49d01963-8430-4472-b2ef-25166151b826",
-  "runtimeResume": {
-    "status": "pass",
-    "startedAt": "2026-12-02T03:59:53.076028+00:00",
-    "preUpdateStopExitCodes": {
-      "block-oracle": 137,
-      "chain": 0,
-      "dipper": 0,
-      "dips-config": 0,
-      "dips-contracts": 0,
-      "dips-indexer-ready": 0,
-      "dips-topics": 0,
-      "dips-volume-init": 0,
-      "gateway": 0,
-      "graph-contracts": 0,
-      "graph-node": 137,
-      "graph-tally-aggregator": 0,
-      "graph-tally-escrow-manager": 1,
-      "iisa": 0,
-      "iisa-fixture": 0,
-      "indexer-agent": 137,
-      "indexer-service": 0,
-      "ipfs": 137,
-      "payments-subgraph": 0,
-      "postgres": 0,
-      "redpanda": 0,
-      "studio-api": 0,
-      "studio-cron": 0,
-      "studio-deployment-router": 137,
-      "studio-dips-consumer": 0,
-      "studio-migrate": 0,
-      "studio-query-proxy": 137,
-      "studio-redis": 0,
-      "studio-ui": 139,
-      "subgraph-deploy": 0,
-      "tap-agent": 0,
-      "victorialogs": 0
-    },
-    "collectionProof": {
-      "transactionHash": "0x4b3955d427a752d3d5e3c8bc12fb920f26585e1be0b0b80d728495f0521cfe95",
-      "status": "0x1",
-      "blockNumber": 22612,
-      "blockHash": "0xe4ae62206410f89a7aa7338421bf3a74027d3a5d34a84fc19b4fd5bc57967cff",
-      "logIndex": 17,
-      "agreementId": "0x0aba7e4f2411a13daff298236d717b00",
-      "tokensCollected": "30864197592640",
-      "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
-      "verifiedAt": "2026-12-02T04:01:02.717331+00:00"
-    },
-    "finishedAt": "2026-12-02T04:05:01.077484+00:00",
-    "runtimeServices": 22,
-    "unchangedInitializationJobs": 10,
-    "dockerInitEnabled": true
-  },
+  "version": "v79d711ba-eff8-4fa0-90ac-c07358b2a99c",
   "gatewayTicks": [
     {
       "id": "latest",
-      "block": "22989"
+      "block": "930"
     }
   ],
   "servingBoundary": {
-    "number": 22986,
-    "hash": "0x1b00e53ee0bc7d1cfdfbf254874d1da9caf815bdc06630a7ddf6c5c2c47ff35a"
+    "number": 925,
+    "hash": "0x8bdcac246bc0f538144986c09a463ddf93541d8584b15a9eba0a217fe9101066"
   },
   "payment": {
-    "id": "0x0aba7e4f2411a13daff298236d717b00",
-    "tokensCollected": "233410494294340",
-    "lastCollectionAt": "1796184249",
+    "id": "0x39f266c2fd9cb594798f7112ca1a3981",
+    "tokensCollected": "41666666750064",
+    "lastCollectionAt": "1796188076",
     "collections": [
       {
-        "id": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e11000000",
-        "tokensCollected": "63657407534820",
-        "transactionHash": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e",
-        "blockNumber": "22917"
-      },
-      {
-        "id": "0x4737acf172bc80a1d68e6c1538e5da1b6b57bb0b9870b34e100a5998c0ac78e911000000",
-        "tokensCollected": "28935185243100",
-        "transactionHash": "0x4737acf172bc80a1d68e6c1538e5da1b6b57bb0b9870b34e100a5998c0ac78e9",
-        "blockNumber": "22885"
-      },
-      {
-        "id": "0xcd6852132c4b04d3903c3e2405ac3be0cb75a7c88e6d8f013976fd1b9d0d8eec11000000",
-        "tokensCollected": "52083333437580",
-        "transactionHash": "0xcd6852132c4b04d3903c3e2405ac3be0cb75a7c88e6d8f013976fd1b9d0d8eec",
-        "blockNumber": "22810"
-      },
-      {
-        "id": "0xf0e014eeb1f7d68e40eb644049e46c26fcd4ccba4791b285ff8e88c6202de8fc11000000",
-        "tokensCollected": "33564814881996",
-        "transactionHash": "0xf0e014eeb1f7d68e40eb644049e46c26fcd4ccba4791b285ff8e88c6202de8fc",
-        "blockNumber": "22731"
-      },
-      {
-        "id": "0x268f9c7e653ffb5796cff2a57c9d791380212c7f4d61780845f69530078a221111000000",
-        "tokensCollected": "24305555604204",
-        "transactionHash": "0x268f9c7e653ffb5796cff2a57c9d791380212c7f4d61780845f69530078a2211",
-        "blockNumber": "22675"
-      },
-      {
-        "id": "0x4b3955d427a752d3d5e3c8bc12fb920f26585e1be0b0b80d728495f0521cfe9511000000",
-        "tokensCollected": "30864197592640",
-        "transactionHash": "0x4b3955d427a752d3d5e3c8bc12fb920f26585e1be0b0b80d728495f0521cfe95",
-        "blockNumber": "22612"
+        "id": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d14000000",
+        "tokensCollected": "41666666750064",
+        "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
+        "blockNumber": "1011"
       }
     ]
   },
   "collectionProof": {
-    "transactionHash": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e",
+    "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
     "status": "0x1",
-    "blockNumber": 22917,
-    "blockHash": "0x4045d7e254f5ca451f6f8491185cf1f755770632732430b5bff270d1f035d801",
-    "logIndex": 17,
-    "agreementId": "0x0aba7e4f2411a13daff298236d717b00",
-    "tokensCollected": "63657407534820",
+    "blockNumber": 1011,
+    "blockHash": "0x079af4de4f8cfdd59a0fecdafad581ee98962994635de5810ef0e4d395e7b37f",
+    "logIndex": 20,
+    "agreementId": "0x39f266c2fd9cb594798f7112ca1a3981",
+    "tokensCollected": "41666666750064",
     "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
-    "verifiedAt": "2026-12-02T04:05:22.343223+00:00"
+    "verifiedAt": "2026-12-02T05:07:58.021843+00:00"
   },
   "studioObservation": {
     "error": null,
@@ -195,20 +112,20 @@
         "synced": true,
         "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
         "entityCount": "2",
-        "latestBlock": "23078",
-        "chainHeadBlock": "23078"
+        "latestBlock": "1311",
+        "chainHeadBlock": "1311"
       }
     ],
-    "requestId": "01a234e3-4aea-7f33-9a16-5d0675ae2dd7",
+    "requestId": "01a23525-35c5-7101-bb1c-aa00e7131080",
     "agreements": [
       {
-        "id": "0x0aba7e4f2411a13daff298236d717b00",
+        "id": "0x39f266c2fd9cb594798f7112ca1a3981",
         "status": "ACCEPTED_ON_CHAIN",
         "ends_at": 18446744073709550000,
-        "deadline": 1796184239,
+        "deadline": 1796188560,
         "indexer_id": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
         "indexer_url": "http://indexer-service:7601/",
-        "indexing_request_id": "01a234e3-4aea-7f33-9a16-5d0675ae2dd7"
+        "indexing_request_id": "01a23525-35c5-7101-bb1c-aa00e7131080"
       }
     ],
     "eventError": null,
@@ -222,16 +139,16 @@
           "synced": true,
           "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
           "entityCount": "2",
-          "latestBlock": "23078",
-          "chainHeadBlock": "23078"
+          "latestBlock": "1311",
+          "chainHeadBlock": "1311"
         }
       ],
-      "timestamp": 1796183646996,
+      "timestamp": 1796187970849,
       "agreements": [
         {
-          "id": "0x0aba7e4f2411a13daff298236d717b00",
+          "id": "0x39f266c2fd9cb594798f7112ca1a3981",
           "url": "http://indexer-service:7601",
-          "payer": "0x720472c8ce72c2A2D711333e064ABD3E6BbEAdd3",
+          "payer": "0x3347B4d90ebe72BeFb30444C9966B2B990aE9FcB",
           "endsAt": "18446744073709551615",
           "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3"
         }
@@ -242,7 +159,7 @@
   },
   "indexerStatus": [
     {
-      "subgraph": "QmS51rpijoF9gmQQpcw2u4Us3Rsr35FyoRhnss9fEghoPQ",
+      "subgraph": "QmWrPFvHAszaq1ZFx7ZERAvefP9nwtFNadJTLHGVeCTZXK",
       "health": "healthy",
       "synced": true,
       "paused": false,
@@ -250,10 +167,10 @@
       "chains": [
         {
           "latestBlock": {
-            "number": "23079"
+            "number": "1312"
           },
           "chainHeadBlock": {
-            "number": "23078"
+            "number": "1311"
           }
         }
       ]
@@ -261,55 +178,55 @@
   ],
   "feedbackFailures": [],
   "observationMetadata": {
-    "observedAt": "2026-12-02T04:07:01.007+00:00",
-    "submittedAt": "2026-12-02T03:54:00.802017+00:00",
+    "observedAt": "2026-12-02T05:13:00.803+00:00",
+    "submittedAt": "2026-12-02T05:06:00.770871+00:00",
     "submittedCount": 1,
     "lastError": null,
-    "requestId": "01a234e3-4aea-7f33-9a16-5d0675ae2dd7"
+    "requestId": "01a23525-35c5-7101-bb1c-aa00e7131080"
   },
   "restart": {
     "kind": "controlled",
     "beforeHead": {
-      "number": 23080,
-      "hash": "0x052af4b007507ca572c9e1284db1902db8a7d2c12b8b72af6dc382b3f4f830af"
+      "number": 1355,
+      "hash": "0x2620ef3a5b10118b0727dcc19f94e9ea115ecc0319b3ffaa6948686e69fc6ebb"
     },
-    "historicalBlock": 23060,
-    "historicalHash": "0xdf40d6b93eda65e4791a2e98e05dd5a213d97aeabcc1be42ac17fdfe3ca93fd0",
-    "historicalBalance": "0x21e19d6c830ecea0600",
+    "historicalBlock": 1335,
+    "historicalHash": "0x847fc81acd7cd7fecac94d9e4903c4e0f2fd15a9257a741f0489af22f943a63e",
+    "historicalBalance": "0x21e19e0c9bab2400000",
     "postRestartBoundary": {
-      "number": 23082,
-      "hash": "0xff543bc7932b25d8e19a858ec352f1d42b242921307dd26e938d264d9f67682f"
+      "number": 1356,
+      "hash": "0x8d5c9e0ef67e3714a1ecb9fbbb824f833679ec01eabbc9be9ebce53980841822"
     },
     "indexedAfterRestart": {
       "id": "latest",
-      "block": "23084"
+      "block": "1370"
     },
     "indexedBlock": {
-      "number": 23084,
-      "hash": "0x744955d961f9cbbc9016773effb89668989f29f7b17e258d4d49c5d57c92e093"
+      "number": 1370,
+      "hash": "0x31980eea2765b111a52300ba7beae2dc45d4d26369f410ab1c1a861df482f106"
     },
     "collectionProof": {
-      "transactionHash": "0x3e062368957fb89da4f4d684276db2e53e76f8a2ebed30e3eb9bb8f5601bb01e",
+      "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
       "status": "0x1",
-      "blockNumber": 22917,
-      "blockHash": "0x4045d7e254f5ca451f6f8491185cf1f755770632732430b5bff270d1f035d801",
-      "logIndex": 17,
-      "agreementId": "0x0aba7e4f2411a13daff298236d717b00",
-      "tokensCollected": "63657407534820",
+      "blockNumber": 1011,
+      "blockHash": "0x079af4de4f8cfdd59a0fecdafad581ee98962994635de5810ef0e4d395e7b37f",
+      "logIndex": 20,
+      "agreementId": "0x39f266c2fd9cb594798f7112ca1a3981",
+      "tokensCollected": "41666666750064",
       "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
-      "verifiedAt": "2026-12-02T04:07:25.998133+00:00"
+      "verifiedAt": "2026-12-02T05:16:45.235081+00:00"
     }
   },
-  "finalStop": {
-    "finishedAt": "2026-12-02T04:08:56.191330+00:00",
-    "runningContainers": 0,
-    "volumesPreserved": true,
-    "exitCodes": {
+  "runtimeResume": {
+    "status": "pass",
+    "startedAt": "2026-12-02T05:17:11.036984+00:00",
+    "runtimeServices": 22,
+    "unchangedInitializationJobs": 8,
+    "stopExitCodes": {
       "block-oracle": 143,
       "chain": 0,
       "dipper": 0,
       "dips-config": 0,
-      "dips-contracts": 0,
       "dips-indexer-ready": 0,
       "dips-topics": 0,
       "dips-volume-init": 0,
@@ -319,11 +236,10 @@
       "graph-tally-aggregator": 0,
       "graph-tally-escrow-manager": 1,
       "iisa": 143,
-      "iisa-fixture": 0,
+      "iisa-cronjob": 0,
       "indexer-agent": 143,
       "indexer-service": 0,
       "ipfs": 0,
-      "payments-subgraph": 0,
       "postgres": 0,
       "redpanda": 0,
       "studio-api": 0,
@@ -338,53 +254,94 @@
       "tap-agent": 0,
       "victorialogs": 0
     },
-    "forcedKills": ["studio-deployment-router", "studio-query-proxy"],
-    "unexpectedExits": {
-      "graph-tally-escrow-manager": 1,
-      "studio-deployment-router": 137,
-      "studio-query-proxy": 137
-    }
+    "collectionProof": {
+      "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
+      "status": "0x1",
+      "blockNumber": 1011,
+      "blockHash": "0x079af4de4f8cfdd59a0fecdafad581ee98962994635de5810ef0e4d395e7b37f",
+      "logIndex": 20,
+      "agreementId": "0x39f266c2fd9cb594798f7112ca1a3981",
+      "tokensCollected": "41666666750064",
+      "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "verifiedAt": "2026-12-02T05:18:48.479565+00:00"
+    },
+    "finishedAt": "2026-12-02T05:18:48.479580+00:00",
+    "gatewayTicks": [
+      {
+        "id": "latest",
+        "block": "1505"
+      }
+    ],
+    "servingBoundary": {
+      "number": 1503,
+      "hash": "0x66acfea8073e6002746f8f430afc1ff76bbc16196f50f871c83eadc691ba5610"
+    },
+    "studioUiHttpStatus": 200
   },
   "runtimeImages": {
     "block-oracle": {
-      "imageId": "sha256:b366bf01e3d2fbdf0e67487ae6c704a65a4f09bbed1db33f17ef53cd2c080f7c",
-      "configuredImage": "local-network-dips-block-oracle"
+      "imageId": "sha256:70783a97ccbb2f9ca5806ac483f4a6dab5f5b93271f048221d39dd3459bb6512",
+      "configuredImage": "local-network-dips-samuel-block-oracle"
     },
     "chain": {
-      "imageId": "sha256:e1dd26eb5394a7bad6fdd881bfc0d9b93be2d8e0c64f0c6ed0d54953e2dcbc6d",
-      "configuredImage": "local-network-dips-chain"
+      "imageId": "sha256:106183019c18e86cf95fef53c40f19fd2e82e240d244819b3f6bddc88bfbc0e8",
+      "configuredImage": "local-network-dips-samuel-chain"
     },
     "dipper": {
       "imageId": "sha256:c80ebddfaa0426b673af963c4dd090b5c18ca607eb43d914a510932bed5156d4",
       "configuredImage": "local-network-dips-dipper:local"
     },
+    "dips-config": {
+      "imageId": "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "configuredImage": "python:3.12-slim"
+    },
+    "dips-indexer-ready": {
+      "imageId": "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "configuredImage": "python:3.12-slim"
+    },
+    "dips-topics": {
+      "imageId": "sha256:92956c7a7c17796e1bcdae56902bb13e6b7b966259387c2e26e5952378305237",
+      "configuredImage": "docker.redpanda.com/redpandadata/redpanda:v23.3.5"
+    },
+    "dips-volume-init": {
+      "imageId": "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "configuredImage": "python:3.12-slim"
+    },
     "gateway": {
-      "imageId": "sha256:7734712932904c91a8cef293aa33ccbd75af2f2409d2ad442c751d49dd19e808",
-      "configuredImage": "local-network-dips-gateway"
+      "imageId": "sha256:8c326f95ec848718b22f3e04f5d23845cb9c182ff1677c4928854404f46de7d6",
+      "configuredImage": "local-network-dips-samuel-gateway"
+    },
+    "graph-contracts": {
+      "imageId": "sha256:6abe1884eebc1e54579541c3401ad4ae5ad7c45a90014b149d26eac1cc20fdcd",
+      "configuredImage": "local-network-dips-contracts:local"
     },
     "graph-node": {
-      "imageId": "sha256:9a5cf6e8b69e5a8f788018925da7974c393d09d14dc1c8d01e1b16193bf10521",
-      "configuredImage": "local-network-dips-graph-node"
+      "imageId": "sha256:0c116498750c825774ef934ed3592426f8b95b6283741d7726528172ed73b99a",
+      "configuredImage": "local-network-dips-samuel-graph-node"
     },
     "graph-tally-aggregator": {
-      "imageId": "sha256:7f8d474046c6163d2eca4c188776c77aed614124c417b7a12fa67e245f48b80b",
-      "configuredImage": "local-network-dips-graph-tally-aggregator"
+      "imageId": "sha256:96986fed3cb77f4533f9780f7127d4e123fe8654aba3a3375947cf001338df66",
+      "configuredImage": "local-network-dips-samuel-graph-tally-aggregator"
     },
     "graph-tally-escrow-manager": {
-      "imageId": "sha256:6a988fc7d866a7432b1ca35d4c86c9f7084b13ead69765fe9a87ca5f6622a8c2",
-      "configuredImage": "local-network-dips-graph-tally-escrow-manager"
+      "imageId": "sha256:f89f057a8c4a95a3245d332861af365c9af2bf1ceb10b3993746be67ac1e3cee",
+      "configuredImage": "local-network-dips-samuel-graph-tally-escrow-manager"
     },
     "iisa": {
       "imageId": "sha256:f3e81d3c8596436f47a7f75ce10c34f0679f3dadb617d407845962aae605e817",
       "configuredImage": "local-network-dips-iisa:local"
     },
+    "iisa-cronjob": {
+      "imageId": "sha256:21cb295965ed750afaaa70bc200ed4fa6d84b08bd3706566036e240d6ca7d6a9",
+      "configuredImage": "local-network-dips-iisa-scoring:local"
+    },
     "indexer-agent": {
-      "imageId": "sha256:53bb465e3127536a76c8467b3971c1600a14c17f5f764dcd669e7f1c84645aa0",
-      "configuredImage": "local-network-dips-indexer-agent"
+      "imageId": "sha256:c814e45faf23a5a58d62e15e941e1b55703202cc4717d636671d8fa6dbbc4bcc",
+      "configuredImage": "local-network-dips-samuel-indexer-agent"
     },
     "indexer-service": {
-      "imageId": "sha256:6f16d346cb5a9b2490af6198117d1e93615fcf7e31993786f55eef63c01b5aaa",
-      "configuredImage": "local-network-dips-indexer-service"
+      "imageId": "sha256:77e2718a7765b218507df15431bf26f1c476c9a4e18ff3736fc6ad7585873126",
+      "configuredImage": "local-network-dips-samuel-indexer-service"
     },
     "ipfs": {
       "imageId": "sha256:1877e3657904a5ef5fbcc36fd72e929b336080c12fd1607199330bff4f71d420",
@@ -414,6 +371,10 @@
       "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
       "configuredImage": "local-network-dips-studio:base"
     },
+    "studio-migrate": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
     "studio-query-proxy": {
       "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
       "configuredImage": "local-network-dips-studio:base"
@@ -426,38 +387,112 @@
       "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
       "configuredImage": "local-network-dips-studio:base"
     },
+    "subgraph-deploy": {
+      "imageId": "sha256:48b3bd72df27ee2adf070f498b6e9fcca355ae81bdd72fd4c173ac881ef8c9b3",
+      "configuredImage": "local-network-dips-samuel-subgraph-deploy"
+    },
     "tap-agent": {
-      "imageId": "sha256:ea876777ef28f3f260a467369233f8208248aa123af8c574acbf85f2fc162eff",
-      "configuredImage": "local-network-dips-tap-agent"
+      "imageId": "sha256:b9dbab9f3baa79d9fc28ed2389734bb67dfbe78aad7ca65bb8ed73f9edc3963c",
+      "configuredImage": "local-network-dips-samuel-tap-agent"
     },
     "victorialogs": {
       "imageId": "sha256:cb1bce2cdb457a90949cf4d80dff83e49b5d12a188f8f46341f75b6ddef71a51",
       "configuredImage": "victoriametrics/victoria-logs:v1.52.0"
     }
   },
-  "recordedAt": "2026-12-02T04:09:29.574698+00:00",
+  "finalStop": {
+    "finishedAt": "2026-12-02T05:20:14.782619+00:00",
+    "runningContainers": 0,
+    "volumesPreserved": true,
+    "exitCodes": {
+      "block-oracle": 143,
+      "chain": 0,
+      "dipper": 0,
+      "dips-config": 0,
+      "dips-indexer-ready": 0,
+      "dips-topics": 0,
+      "dips-volume-init": 0,
+      "gateway": 0,
+      "graph-contracts": 0,
+      "graph-node": 143,
+      "graph-tally-aggregator": 0,
+      "graph-tally-escrow-manager": 1,
+      "iisa": 143,
+      "iisa-cronjob": 0,
+      "indexer-agent": 143,
+      "indexer-service": 0,
+      "ipfs": 0,
+      "postgres": 0,
+      "redpanda": 0,
+      "studio-api": 0,
+      "studio-cron": 0,
+      "studio-deployment-router": 137,
+      "studio-dips-consumer": 0,
+      "studio-migrate": 0,
+      "studio-query-proxy": 137,
+      "studio-redis": 0,
+      "studio-ui": 143,
+      "subgraph-deploy": 0,
+      "tap-agent": 0,
+      "victorialogs": 0
+    },
+    "forcedKills": ["studio-deployment-router", "studio-query-proxy"],
+    "unexpectedExits": {
+      "graph-tally-escrow-manager": 1,
+      "studio-deployment-router": 137,
+      "studio-query-proxy": 137
+    }
+  },
+  "localNetwork": {
+    "baseBranch": "samuel/dips-dev-environment",
+    "baseRevision": "7912f31",
+    "branch": "feat/dips-studio-local-integration",
+    "project": "local-network-dips-samuel"
+  },
+  "bootstrap": {
+    "freshContractsAndData": true,
+    "iisaMode": "real scorer, supported degraded mode",
+    "issuanceGrtPerBlock": 100,
+    "rewardsManagerGrtPerBlock": 94,
+    "agreementManagerGrtPerBlock": 6
+  },
+  "seedValidation": {
+    "canonicalSeed": true,
+    "verifiedEmail": true,
+    "repeatPreservedAccount": true,
+    "repeatPreservedDeployKey": true,
+    "caseVariantInput": true
+  },
   "validation": {
-    "focusedTests": 58,
+    "pythonTests": 64,
+    "seedTests": 6,
     "focusedTestsStatus": "pass",
     "syntaxChecks": "pass",
     "composeValidation": "pass",
     "reviewers": 2,
-    "reviewStatus": "reviewed; no remaining blocking source findings",
-    "applicationBuilds": "reused existing artifacts; not rerun",
-    "priorStudioTests": {
-      "reportedPassed": 86,
-      "rerunInRecovery": false
-    }
+    "reviewStatus": "no remaining blocking source findings",
+    "applicationBuilds": "combined runtime images built; Studio artifacts built from unchanged pin",
+    "baselineJustUp": "not executed"
+  },
+  "restartMemoryFix": {
+    "previousLimit": "1g",
+    "observedFailure": "OOMKilled=true, exit137 during saved-history reload",
+    "newLimit": "4g",
+    "measuredReloadGiB": 1.315,
+    "sameVolumeRecovered": true,
+    "uninterruptedRetest": "pass"
   },
   "limits": [
     "one indexer",
-    "synthetic IISA scores",
-    "static gateway API key",
+    "IISA degraded scores without GeoIP or representative traffic",
+    "static gateway key",
     "three-indexer publication untested",
-    "browser and lifecycle workflows untested",
-    "fresh provisioning not repeated after review fixes",
+    "browser wallet and lifecycle workflows untested",
     "abrupt-crash consistency unproven",
-    "collection proof does not test continued collection scheduling",
-    "Some application shutdowns are not graceful; see finalStop exit codes"
-  ]
+    "collection proof does not test long-term scheduling",
+    "forced Studio router/proxy shutdown and escrow-manager exit1",
+    "billing, Safe, Infura and production funding configuration untested",
+    "separate baseline just up not executed"
+  ],
+  "recordedAt": "2026-12-02T05:20:43.626399+00:00"
 }

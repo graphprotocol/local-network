@@ -55,7 +55,7 @@ def check(evidence):
       WHERE "deployKey"='local-dips-smoke-key' ON CONFLICT ("userId",name) DO NOTHING;''')
     version='v'+evidence['runId']
     output=run('run','--rm','--no-deps','--volume',f'{ROOT}/dips/fixture:/opt/fixture:ro',
-        '-e',f'DIPS_TEST_VERSION={version}','--entrypoint','bash','payments-subgraph','/opt/dips/deploy-fixture.sh')
+        '-e',f'DIPS_TEST_VERSION={version}','--entrypoint','bash','subgraph-deploy','/opt/dips/deploy-fixture.sh')
     print(output,flush=True)
     rows=sql(f'''SELECT v."deploymentId" || '|' || v."indexingMode" FROM "SubgraphVersions" v
       JOIN "Subgraphs" s ON s.id=v."subgraphId"

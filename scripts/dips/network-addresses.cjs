@@ -5,6 +5,7 @@ const h = JSON.parse(fs.readFileSync("/opt/config/horizon.json"))["1337"];
 const s = JSON.parse(fs.readFileSync("/opt/config/subgraph-service.json"))[
   "1337"
 ];
+const i = JSON.parse(fs.readFileSync("/opt/config/issuance.json"))["1337"];
 const zero = "0x" + "0".repeat(40);
 const get = (book, name) => book[name]?.address || zero;
 const result = {
@@ -33,10 +34,13 @@ const result = {
   graphPayments: get(h, "GraphPayments"),
   paymentsEscrow: get(h, "PaymentsEscrow"),
   graphTallyCollector: get(h, "GraphTallyCollector"),
-  issuanceAllocator: zero,
+  issuanceAllocator: get(i, "IssuanceAllocator"),
   isL1: false,
   useTokenLockManager: false,
 };
+if (result.issuanceAllocator === zero) {
+  throw new Error("Missing local IssuanceAllocator address");
+}
 fs.writeFileSync(
   "config/generatedAddresses.json",
   JSON.stringify(result, null, 2),

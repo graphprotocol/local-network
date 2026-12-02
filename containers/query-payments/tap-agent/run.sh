@@ -42,11 +42,8 @@ query_url = "http://${PROTOCOL_GRAPH_NODE_HOST}:${GRAPH_NODE_GRAPHQL_PORT}/subgr
 recently_closed_allocation_buffer_secs = 60
 syncing_interval_secs = 30
 
-# The escrow subgraph (legacy semiotic/tap) is not deployed on this branch;
-# TAP signer authorizations live in Horizon contracts. The binary still
-# requires this section as a hard-required TOML field. Stale URL satisfies
-# the schema; queries against it fail gracefully and the DIPs flow does not
-# exercise this path.
+# Compatibility for older binaries. Current V2 binaries ignore this section.
+# Horizon escrow accounts come from the network subgraph.
 [subgraphs.escrow]
 query_url = "http://${PROTOCOL_GRAPH_NODE_HOST}:${GRAPH_NODE_GRAPHQL_PORT}/subgraphs/name/semiotic/tap"
 syncing_interval_secs = 30
@@ -74,4 +71,4 @@ ${ACCOUNT0_ADDRESS} = "http://graph-tally-aggregator:${GRAPH_TALLY_AGGREGATOR_PO
 EOF
 cat config.toml
 
-indexer-tap-agent --config=config.toml
+exec indexer-tap-agent --config=config.toml

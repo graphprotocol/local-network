@@ -11,4 +11,4 @@ export GRAPH_TALLY_PRIVATE_KEY="${ACCOUNT1_SECRET}"
 export GRAPH_TALLY_DOMAIN_CHAIN_ID=1337
 export GRAPH_TALLY_DOMAIN_VERIFYING_CONTRACT="${graph_tally_verifier}"
 
-graph_tally_aggregator
+exec graph_tally_aggregator

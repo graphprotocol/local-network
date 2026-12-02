@@ -36,7 +36,11 @@ cat >config.json <<-EOF
   "update_interval_seconds": 10
 }
 EOF
+if [ "${LOCAL_ESCROW_ACCOUNT1_ONLY:-false}" = "true" ]; then
+  jq --arg signer "${ACCOUNT1_SECRET}" '.signers = [$signer]' config.json > config.json.tmp
+  mv config.json.tmp config.json
+fi
 cat config.json
 
 export RUST_LOG="info,graph_tally_escrow_manager=debug"
-graph_tally_escrow_manager config.json
+exec graph_tally_escrow_manager config.json

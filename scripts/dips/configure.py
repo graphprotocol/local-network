@@ -29,7 +29,7 @@ def configuration(horizon, service, issuance, env):
     dipper = {
         'logging': {'format': 'json'},
         'db': {'url': 'postgres://postgres:5432/dipper_1', 'username': 'postgres', 'password': 'postgres', 'max_connections': 32},
-        'signer': {'secret_key': issuance['1337']['DipperSigner']['secretKey'], 'chain_id': 1337},
+        'signer': {'secret_key': env['DIPPER_SECRET'], 'chain_id': 1337},
         'admin_rpc': {'listen_addr': '0.0.0.0:9000', 'gateway_operator_allowlist': [requester]},
         'health': {'enabled': True, 'listen_addr': '0.0.0.0:9001'},
         'additional_networks': {'1337': 'hardhat'},

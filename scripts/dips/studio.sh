@@ -19,7 +19,7 @@ case "${1:?Studio component required}" in
       }
     '
     cd packages/shared; exec bun run db:setup ;;
-  seed-user) shift; exec node /opt/dips/seed-user.cjs "$@" ;;
+  seed-user) shift; exec bun /opt/dips/seed-user.cjs "$@" ;;
   api) cd packages/api; exec node . ;;
   deployment-router) cd packages/deployment-router; exec node . ;;
   query-proxy) cd packages/query-proxy; exec node dist/server.mjs ;;

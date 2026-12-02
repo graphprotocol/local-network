@@ -14,8 +14,8 @@ POLL_INTERVAL = 2
 
 
 def runtime_services(config):
-    if config.get('name') != 'local-network-dips':
-        raise ValueError('Expected the isolated local-network-dips project')
+    if config.get('name') != 'local-network-dips-samuel':
+        raise ValueError('Expected the isolated local-network-dips-samuel project')
     services = config['services']
     initializers = set()
     for service in services.values():

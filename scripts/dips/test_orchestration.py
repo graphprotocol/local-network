@@ -30,8 +30,8 @@ RUNTIME = set('''block-oracle chain dipper gateway graph-node graph-tally-aggreg
 graph-tally-escrow-manager iisa indexer-agent indexer-service ipfs postgres redpanda
 studio-api studio-cron studio-deployment-router studio-dips-consumer studio-query-proxy
 studio-redis studio-ui tap-agent victorialogs'''.split())
-INITIALIZERS = set('''dips-config dips-contracts dips-indexer-ready dips-topics
-dips-volume-init graph-contracts iisa-fixture payments-subgraph studio-migrate subgraph-deploy'''.split())
+INITIALIZERS = set('''dips-config dips-indexer-ready dips-topics
+dips-volume-init graph-contracts iisa-cronjob studio-migrate subgraph-deploy'''.split())
 
 
 def baseline():
@@ -39,11 +39,13 @@ def baseline():
     # exercise its transformations and completion-dependency classification.
     names = RUNTIME - {'studio-cron', 'studio-dips-consumer', 'victorialogs'}
     names |= {'graph-contracts', 'subgraph-deploy', 'ready', 'start-indexing',
-              'iisa-scoring', 'eligibility-oracle-node', 'block-explorer'}
+              'iisa-scoring', 'iisa-cronjob', 'eligibility-oracle-node', 'block-explorer'}
     services = {name: {'depends_on': {}, 'volumes': [], 'healthcheck': {},
                        'stop_signal': 'SIGKILL', 'container_name': name,
                        'ports': [{'target': 8000, 'published': '8000'}]}
                 for name in names}
+    services['iisa']['environment'] = {}
+    services['iisa-cronjob']['environment'] = {}
     services['redpanda'].update(image='test-redpanda', command=[])
     services['ipfs']['command'] = ['-c', 'ipfs init --profile=lowpower 2>/dev/null || true\nipfs daemon\n']
     services['subgraph-deploy']['build'] = {'args': {}}
@@ -193,14 +195,16 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(service['stop_signal'], 'SIGTERM', name)
             self.assertEqual(service['stop_grace_period'], '120s' if name == 'chain' else '30s')
         self.assertEqual(result['services']['chain']['healthcheck']['start_period'], '180s')
-        for name in ('gateway', 'graph-node', 'graph-tally-aggregator', 'graph-tally-escrow-manager', 'tap-agent'):
+        self.assertEqual(result['services']['chain']['mem_limit'], '4g')
+        for name in SHARED_LAUNCHERS:
             service = result['services'][name]
-            self.assertEqual(service['entrypoint'], ['bash', '/opt/dips-runtime.sh'])
-            mount = next(m for m in service['volumes'] if m['target'] == '/opt/dips-runtime.sh')
-            self.assertTrue(mount['read_only'])
-            self.assertTrue(Path(mount['source']).read_text().splitlines()[-1].startswith('exec '))
+            self.assertNotIn('/opt/dips-runtime.sh', service.get('entrypoint', []))
+            for mount in service.get('volumes', []):
+                self.assertNotEqual(mount.get('target'), '/opt/dips-runtime.sh')
+            launcher = ROOT / SHARED_LAUNCHERS[name]
+            self.assertTrue(launcher.read_text().splitlines()[-1].startswith('exec '), name)
 
-    def test_resume_excludes_all_ten_initializers(self):
+    def test_resume_excludes_initializers(self):
         result = render.render(baseline())
         names = set(resume.runtime_services(result))
         self.assertEqual(names, RUNTIME)
@@ -320,27 +324,181 @@ class RuntimeTests(unittest.TestCase):
 
     def test_resume_refuses_unclassified_or_wrong_project(self):
         for config in ({'name': 'production', 'services': {}},
-                       {'name': 'local-network-dips', 'services': {'chain': {}}}):
+                       {'name': 'local-network-dips-samuel', 'services': {'chain': {}}}):
             with self.assertRaises(ValueError):
                 resume.runtime_services(config)
 
-    def test_gateway_omits_external_route_and_execs_daemon(self):
+
+
+SHARED_LAUNCHERS = {
+    'gateway': 'containers/core/gateway/run.sh',
+    'graph-node': 'containers/indexer/graph-node/run.sh',
+    'indexer-agent': 'containers/indexer/indexer-agent/run.sh',
+    'indexer-service': 'containers/indexer/indexer-service/run.sh',
+    'tap-agent': 'containers/query-payments/tap-agent/run.sh',
+    'graph-tally-aggregator': 'containers/query-payments/graph-tally-aggregator/run.sh',
+    'graph-tally-escrow-manager': 'containers/query-payments/graph-tally-escrow-manager/run.sh',
+}
+
+
+class SharedLauncherTests(unittest.TestCase):
+    def run_launcher(self, service, overrides=None, missing_collector=False, resume_error=False, unset_x402_receiver=False):
+        # All external commands are stubs. Only config generation and shell
+        # control flow execute. No chain, Docker, database, or network access.
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
-            (temp/'env').write_text('GRAPH_NODE_GRAPHQL_PORT=8000\nINDEXER_SERVICE_PORT=7601\nGATEWAY_API_KEY=fixture\nACCOUNT0_ADDRESS=fixture\nACCOUNT1_SECRET=fixture\n')
-            (temp/'lib.sh').write_text('contract_addr() { echo fixture; }\nwait_for_gql() { echo fixture; }\n')
-            launcher = (HERE/'gateway.sh').read_text().replace('/opt/config/.env', str(temp/'env')).replace('/opt/shared/lib.sh', str(temp/'lib.sh')).replace('cd /opt\n', 'cd "' + str(temp) + '"\n')
+            fixture = dict(
+                GRAPH_NODE_GRAPHQL_PORT='8000', GRAPH_NODE_ADMIN_PORT='8020',
+                GRAPH_NODE_STATUS_PORT='8030', INDEXER_SERVICE_PORT='7601',
+                INDEXER_MANAGEMENT_PORT='7600', GATEWAY_PORT='7700',
+                CHAIN_RPC_PORT='8545', POSTGRES_PORT='5432', IPFS_RPC_PORT='5001',
+                GRAPH_TALLY_AGGREGATOR_PORT='7610', REDPANDA_KAFKA_PORT='9092',
+                DIPPER_INDEXER_RPC_PORT='9000', GATEWAY_API_KEY='fixture',
+                ACCOUNT0_ADDRESS='payer', ACCOUNT0_SECRET='payer-key',
+                ACCOUNT1_SECRET='signer-key', ACCOUNT_X402_ADDRESS='x402-receiver',
+                RECEIVER_ADDRESS='indexer', RECEIVER_SECRET='indexer-key',
+                INDEXER_MNEMONIC='fixture-mnemonic', MNEMONIC='fixture-mnemonic',
+                DIPS_MIN_GRT_PER_30_DAYS='100',
+                DIPS_MIN_GRT_PER_BILLION_ENTITIES_PER_30_DAYS='10000000')
+            if unset_x402_receiver:
+                fixture.pop('ACCOUNT_X402_ADDRESS')
+            (temp/'env').write_text(''.join(f'{key}={value}\n' for key, value in fixture.items()))
+            (temp/'lib.sh').write_text('''contract_addr() {
+  if [ "$1" = RecurringCollector.address ] && [ "$TEST_MISSING_COLLECTOR" = 1 ]; then return 1; fi
+  printf '%s' "$1"
+}
+wait_for_gql() { printf 'cid-%s' "${1##*/}"; }
+wait_for_rpc() { :; }
+''')
+            launcher = (ROOT/SHARED_LAUNCHERS[service]).read_text()
+            launcher = launcher.replace('/opt/config/.env', str(temp/'env'))
+            launcher = launcher.replace('/opt/shared/lib.sh', str(temp/'lib.sh'))
+            launcher = launcher.replace('cd /opt\n', f'cd "{temp}"\n')
             (temp/'run.sh').write_text(launcher)
-            daemon = temp/'graph-gateway'
-            daemon.write_text('#!' + sys.executable + '\nimport os\nfrom pathlib import Path\nPath("daemon.pid").write_text(str(os.getpid()))\n')
-            daemon.chmod(0o755)
-            process = subprocess.Popen(['bash', str(temp/'run.sh')], env=dict(os.environ, PATH=str(temp) + os.pathsep + os.environ['PATH']), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            stdout, stderr = process.communicate(timeout=10)
-            self.assertEqual(process.returncode, 0, stderr.decode())
-            self.assertEqual(int((temp/'daemon.pid').read_text()), process.pid)
-            config = json.loads((temp/'config.json').read_text())
-            self.assertNotIn('x402', config)
-            self.assertNotIn('https://', json.dumps(config))
+            stub = '''import json, os, sys
+from pathlib import Path
+name = Path(sys.argv[0]).name
+args = sys.argv[1:]
+if name in ('cast', 'curl', 'rpk'):
+    with Path('calls.jsonl').open('a') as log:
+        log.write(json.dumps([name, *args]) + '\\n')
+    if name == 'cast':
+        print('false' if any('isAuthorized(' in arg for arg in args) else '1')
+    elif name == 'curl':
+        print(json.dumps({'error': {'message': 'fixture failure'}} if os.environ['TEST_RESUME_ERROR'] == '1' else {'result': None}))
+else:
+    Path('daemon.json').write_text(json.dumps({'pid': os.getpid(), 'args': args,
+        'env': {key: value for key, value in os.environ.items() if key.startswith('INDEXER_AGENT_')}}))
+'''
+            for command in ('cast', 'curl', 'rpk', 'graph-gateway', 'graph-node', 'node',
+                            'indexer-service-rs', 'indexer-tap-agent',
+                            'graph_tally_escrow_manager', 'graph_tally_aggregator'):
+                executable = temp/command
+                executable.write_text('#!' + sys.executable + '\n' + stub)
+                executable.chmod(0o755)
+            env = {key: value for key, value in os.environ.items()
+                   if not key.startswith(('LOCAL_', 'INDEXER_', 'GRAPH_NODE_', 'POSTGRES_', 'PROTOCOL_'))}
+            if unset_x402_receiver:
+                env.pop('ACCOUNT_X402_ADDRESS', None)
+            env.update(overrides or {})
+            env.update(PATH=str(temp) + os.pathsep + os.environ['PATH'],
+                       TEST_MISSING_COLLECTOR=str(int(missing_collector)),
+                       TEST_RESUME_ERROR=str(int(resume_error)))
+            process = subprocess.Popen(['bash', str(temp/'run.sh')], cwd=temp, env=env,
+                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            _, stderr = process.communicate(timeout=10)
+            result = {'code': process.returncode, 'stderr': stderr.decode(), 'pid': process.pid}
+            for name in ('daemon.json', 'config.json', 'config.toml', 'calls.jsonl'):
+                if (temp/name).exists():
+                    value = (temp/name).read_text()
+                    result[name] = json.loads(value) if name.endswith('.json') else value
+            return result
+
+    def test_shared_daemons_receive_launcher_pid(self):
+        for service in SHARED_LAUNCHERS:
+            with self.subTest(service=service):
+                result = self.run_launcher(service, {'LOCAL_OFFCHAIN_SUBGRAPH_NAMES': 'indexing-payments'})
+                self.assertEqual(result['code'], 0, result['stderr'])
+                self.assertEqual(result['daemon.json']['pid'], result['pid'])
+
+    def test_gateway_local_route_and_baseline_default(self):
+        result = self.run_launcher('gateway', {'LOCAL_GATEWAY_DISABLE_X402': 'true'}, unset_x402_receiver=True)
+        self.assertEqual(result['code'], 0, result['stderr'])
+        self.assertEqual(result['daemon.json']['pid'], result['pid'])
+        self.assertEqual(result['daemon.json']['args'], ['./config.json'])
+        self.assertEqual((ROOT/SHARED_LAUNCHERS['gateway']).read_text().splitlines()[-1],
+                         'exec graph-gateway ./config.json')
+        local = result['config.json']
+        self.assertNotIn('x402', local)
+        self.assertNotIn('https://', json.dumps(local))
+        baseline_config = self.run_launcher('gateway')['config.json']
+        self.assertEqual(baseline_config['x402']['receiver_address'], 'x402-receiver')
+        self.assertEqual(baseline_config['x402']['facilitator_url'], 'https://x402.org/facilitator')
+        baseline_config.pop('x402')
+        self.assertEqual(baseline_config, local)
+
+    def test_escrow_local_signer_and_baseline_default(self):
+        baseline_config = self.run_launcher('graph-tally-escrow-manager')['config.json']
+        local = self.run_launcher('graph-tally-escrow-manager', {'LOCAL_ESCROW_ACCOUNT1_ONLY': 'true'})['config.json']
+        self.assertEqual(baseline_config['signers'], ['payer-key', 'signer-key'])
+        self.assertEqual(local['signers'], ['signer-key'])
+        self.assertEqual(local['secret_key'], 'payer-key')
+
+    def test_service_overrides_survive_env_defaults(self):
+        result = self.run_launcher('indexer-service', {
+            'LOCAL_DIPS_REQUIRED': 'true', 'LOCAL_DIPS_MIN_GRT_PER_30_DAYS': '1',
+            'LOCAL_DIPS_MIN_GRT_PER_BILLION_ENTITIES_PER_30_DAYS': '1',
+            'LOCAL_SUBGRAPH_SYNC_INTERVAL_SECS': '5', 'LOCAL_DIPS_RPC_URL': 'http://chain:8545',
+            'LOCAL_DIPS_ROLE_REFRESH_INTERVAL_SECS': '5'})
+        self.assertEqual(result['code'], 0, result['stderr'])
+        config = result['config.toml']
+        dips = config.split('[dips]\n', 1)[1].split('[dips.min_grt_per_30_days]', 1)[0]
+        self.assertIn('rpc_url = "http://chain:8545"', dips)
+        self.assertIn('role_refresh_interval_secs = 5', dips)
+        self.assertIn('min_grt_per_billion_entities_per_30_days = "1"', dips)
+        self.assertIn('"hardhat" = "1"', config)
+        self.assertNotIn('syncing_interval_secs = 30', config)
+        baseline_config = self.run_launcher('indexer-service')['config.toml']
+        self.assertNotIn('rpc_url =', baseline_config)
+        self.assertNotIn('role_refresh_interval_secs =', baseline_config)
+        self.assertIn('"hardhat" = "100"', baseline_config)
+        self.assertIn('min_grt_per_billion_entities_per_30_days = "10000000"', baseline_config)
+        self.assertIn('syncing_interval_secs = 30', baseline_config)
+
+    def test_service_requires_collector_only_when_requested(self):
+        result = self.run_launcher('indexer-service', {'LOCAL_DIPS_REQUIRED': 'true'}, missing_collector=True)
+        self.assertNotEqual(result['code'], 0)
+        self.assertNotIn('daemon.json', result)
+        self.assertIn('RecurringCollector is required', result['stderr'])
+        baseline_result = self.run_launcher('indexer-service', missing_collector=True)
+        self.assertEqual(baseline_result['code'], 0, baseline_result['stderr'])
+        self.assertNotIn('[dips]', baseline_result['config.toml'])
+
+    def test_agent_uses_current_contract_order_and_preserves_infrastructure(self):
+        result = self.run_launcher('indexer-agent', {
+            'LOCAL_OFFCHAIN_SUBGRAPH_NAMES': 'graph-network block-oracle indexing-payments',
+            'LOCAL_DIPS_COLLECTION_TARGET': '5', 'LOCAL_DIPS_ALLOCATION_AMOUNT': '0',
+            'LOCAL_INDEXER_LOG_LEVEL': 'info'})
+        self.assertEqual(result['code'], 0, result['stderr'])
+        calls = [json.loads(line) for line in result['calls.jsonl'].splitlines()]
+        authorize = next(call for call in calls if 'isAuthorized(address,address,address)(bool)' in call)
+        self.assertEqual(authorize[-3:], ['indexer', 'SubgraphService.address', 'indexer'])
+        operator = next(call for call in calls if 'setOperator(address,address,bool)' in call)
+        self.assertEqual(operator[-3:], ['SubgraphService.address', 'indexer', 'true'])
+        resumes = [json.loads(call[-1]) for call in calls if call[0] == 'curl']
+        deployments = ['cid-graph-network', 'cid-block-oracle', 'cid-indexing-payments']
+        self.assertEqual([call['params']['deployment'] for call in resumes], deployments)
+        self.assertTrue(all(call['method'] == 'subgraph_resume' for call in resumes))
+        env = result['daemon.json']['env']
+        self.assertEqual(env['INDEXER_AGENT_OFFCHAIN_SUBGRAPHS'], ','.join(deployments))
+        self.assertEqual(env['INDEXER_AGENT_DIPS_COLLECTION_TARGET'], '5')
+        self.assertEqual(env['INDEXER_AGENT_DIPS_ALLOCATION_AMOUNT'], '0')
+        self.assertEqual(env['INDEXER_AGENT_LOG_LEVEL'], 'info')
+
+    def test_agent_does_not_start_after_resume_rpc_error(self):
+        result = self.run_launcher('indexer-agent', {'LOCAL_OFFCHAIN_SUBGRAPH_NAMES': 'graph-network'}, resume_error=True)
+        self.assertNotEqual(result['code'], 0)
+        self.assertNotIn('daemon.json', result)
 
 
 if __name__ == '__main__':

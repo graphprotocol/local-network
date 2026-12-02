@@ -13,3 +13,17 @@ stick.
 **PR.** edgeandnode/dipper #664 (startup validation of the window and its sibling duration
 bounds) and #665 (decode the revert, fail the job, let expiry reassign), both open and CI
 green.
+
+## Local Studio integration fixes (feature branch)
+
+Owner: `local-network`. No new PR submitted. These fixes apply to the combined Samuel/Studio setup.
+
+| Problem                                                  | Cause                                                                                | Fix and validation                                                                                                                 |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| IISA can exit before it discovers an indexer.            | Readiness checked only the payments subgraph. The scorer reads the network subgraph. | Wait for the expected indexer URL in both subgraphs. Fresh scoring and agreement acceptance passed.                                |
+| Local indexer URLs fail IISA validation.                 | The current scorer rejects private addresses by default.                             | Enable its existing private-address option only in the isolated local setup. Fresh scoring passed.                                 |
+| The network subgraph misses issuance allocation updates. | The address generator supplied a zero issuance-allocator address.                    | Read the deployed allocator from `issuance.json`. Reject a missing address. Fresh subgraph deployment and indexing payment passed. |
+| Saved chain history fails to reload.                     | The inherited 1 GB container limit causes an OOM kill during reload.                 | Set a 4 GB limit in the isolated renderer. The same chain data reloaded. A second restart passed without intervention.             |
+| Operator authorization used the wrong parameter order.   | The shared launcher reversed the verifier and operator parameters.                   | Match the Horizon ABI. Fresh agreement acceptance passed with the pinned contracts.                                                |
+
+Studio router/proxy shutdown and full browser/lifecycle tests remain separate checks. See `dips/test-evidence.md` for current results and limits.

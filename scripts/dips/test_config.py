@@ -19,7 +19,7 @@ class ConfigurationTests(unittest.TestCase):
         self.h={'1337':{name:{'address':'0x'+str(n)*40} for n,name in enumerate(['RecurringCollector','PaymentsEscrow','L2GraphToken','L2GraphTokenGateway'],1)}}
         self.s={'1337':{'SubgraphService':{'address':'0x'+'5'*40},'L2GNS':{'address':'0x'+'6'*40}}}
         self.i={'1337':{'RecurringAgreementManager':{'address':'0x'+'7'*40},'DipperSigner':{'secretKey':'local-test-dipper-key'}}}
-        self.env={'CHAIN_ID':'1337','ACCOUNT0_ADDRESS':'0x'+'8'*40,'ACCOUNT0_SECRET':'local-test-key','GATEWAY_API_KEY':'local-test-key'}
+        self.env={'CHAIN_ID':'1337','ACCOUNT0_ADDRESS':'0x'+'8'*40,'ACCOUNT0_SECRET':'local-test-key','DIPPER_SECRET':'local-test-dipper-key','GATEWAY_API_KEY':'local-test-key'}
 
     def test_refuses_real_protocol_network(self):
         for chain in ['42161','421614','1','']:
