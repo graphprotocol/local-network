@@ -1,0 +1,6 @@
+ARG RUNTIME_IMAGE=local-network-dips-indexer-service:base
+FROM ${RUNTIME_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends bash curl jq && rm -rf /var/lib/apt/lists/*
+ARG RUN_SCRIPT=containers/indexer/indexer-service/run.sh
+COPY ${RUN_SCRIPT} /opt/run.sh
+ENTRYPOINT ["bash", "/opt/run.sh"]

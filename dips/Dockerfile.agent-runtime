@@ -1,0 +1,5 @@
+FROM local-network-dips-indexer-agent:base
+RUN apt-get update && apt-get install -y --no-install-recommends jq && rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/foundry-rs/foundry:stable /usr/local/bin/cast /usr/local/bin/cast
+COPY containers/indexer/indexer-agent/run.sh /opt/run.sh
+ENTRYPOINT ["bash", "/opt/run.sh"]

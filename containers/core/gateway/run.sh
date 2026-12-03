@@ -52,15 +52,17 @@ cat >config.json <<-EOF
     "signer": "${ACCOUNT1_SECRET}",
     "verifier": "${graph_tally_verifier}"
   },
-  "subgraph_service": "${subgraph_service}",
-  "x402": {
-    "facilitator_url": "https://x402.org/facilitator",
-    "receiver_address": "${ACCOUNT_X402_ADDRESS}",
-    "chain": "base_sepolia",
-    "price": 42e-6
-  }
+  "subgraph_service": "${subgraph_service}"
 }
 EOF
+# Keep the baseline external route unless the isolated fixture disables it.
+if [ "${LOCAL_GATEWAY_DISABLE_X402:-false}" != "true" ]; then
+  jq --arg receiver "${ACCOUNT_X402_ADDRESS}" '.x402 = {
+    facilitator_url: "https://x402.org/facilitator",
+    receiver_address: $receiver, chain: "base_sepolia", price: 42e-6
+  }' config.json > config.json.tmp
+  mv config.json.tmp config.json
+fi
 cat config.json
 export RUST_LOG=info,gateway_framework=trace,graph_gateway=trace
-graph-gateway ./config.json
+exec graph-gateway ./config.json

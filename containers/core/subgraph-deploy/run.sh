@@ -1,5 +1,5 @@
 #!/bin/bash
-set -eu
+set -euo pipefail
 # shellcheck source=/dev/null
 . /opt/config/.env
 # shellcheck source=/dev/null
@@ -27,7 +27,11 @@ deploy_network() {
   cp /opt/config/subgraph-service.json /opt/subgraph-service.json
 
   cd /opt/graph-network-subgraph
-  npx ts-node config/localNetworkAddressScript.ts
+  if [ -n "${LOCAL_NETWORK_ADDRESS_GENERATOR:-}" ]; then
+    node "$LOCAL_NETWORK_ADDRESS_GENERATOR"
+  else
+    npx ts-node config/localNetworkAddressScript.ts
+  fi
   npx mustache ./config/generatedAddresses.json ./config/addresses.template.ts > ./config/addresses.ts
   npx mustache ./config/generatedAddresses.json subgraph.template.yaml > subgraph.yaml
   npx graph codegen --output-dir src/types/

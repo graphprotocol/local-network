@@ -1,0 +1,15 @@
+**
+!containers/**
+!scripts/**
+!dips/**
+!.dips/sources/**
+**/.git
+**/node_modules
+**/target
+**/.env.local
+**/.env.secrets
+**/.npmrc
+
+# Runtime-only generated Studio JWT fixture keys
+.dips/sources/subgraph-studio/packages/keys/test-private.pem
+.dips/sources/subgraph-studio/packages/keys/test-public.pem

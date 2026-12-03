@@ -36,5 +36,7 @@ containers/oracles/eligibility-oracle-node/source/
 /.playwright-mcp
 /pr-reviews
 
-# Python
+# Isolated DIPS source checkouts and generated configuration
+.dips/
+
 __pycache__/

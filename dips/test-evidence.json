@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "runId": "79d711ba-eff8-4fa0-90ac-c07358b2a99c",
+  "startedAt": "2026-12-02T05:05:20.071497+00:00",
+  "stages": {
+    "smoke": {
+      "status": "pass",
+      "startedAt": "2026-12-02T05:05:20.071516+00:00",
+      "finishedAt": "2026-12-02T05:06:12.369598+00:00"
+    },
+    "serving": {
+      "status": "pass",
+      "startedAt": "2026-12-02T05:06:30.698028+00:00",
+      "finishedAt": "2026-12-02T05:07:58.022370+00:00"
+    },
+    "feedback": {
+      "status": "pass",
+      "startedAt": "2026-12-02T05:11:16.007672+00:00",
+      "finishedAt": "2026-12-02T05:13:02.159155+00:00"
+    },
+    "restart": {
+      "status": "pass",
+      "startedAt": "2026-12-02T05:16:39.504045+00:00",
+      "finishedAt": "2026-12-02T05:17:00.273874+00:00"
+    }
+  },
+  "testedSources": {
+    "contracts": "f0bd90ae3726dbb013846a1791bcb669f0e22992",
+    "dipper": "503e330cf31754ccf09d5cebf567ef09cb316b60",
+    "indexer": "07c19968ddb6846e56c5d1e18a24fbd0c648f0af",
+    "indexer-rs": "8ccc7d0bad805376ef96ba28fd110cc57a69eebb",
+    "gateway-x": "c7525ae75cae163dcf61f5b8d04699d5facedc3e",
+    "indexing-payments-subgraph": "22bd8d747793200430d4eb2239f59e303e77948d",
+    "subgraph-dips-indexer-selection": "18450fd4ee05f1406a4fd0e600aa2348f3eb1798",
+    "graph-network-subgraph": "fd5b03bdc6078ec978a30b1f11a9c7f45ee2e33c",
+    "subgraph-studio": "b324f35989fdc729d1b42426a46dfffab54fd3df"
+  },
+  "chain": {
+    "chainId": 1337,
+    "checkpoint": {
+      "number": 854,
+      "hash": "0xab24a58e75d075184d88a96f3fbf5ec1a8d4b8e9da7deb097ce9f9b5e9f50963"
+    }
+  },
+  "subgraphService": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "deployment": "QmWrPFvHAszaq1ZFx7ZERAvefP9nwtFNadJTLHGVeCTZXK",
+  "indexingMode": "dips",
+  "agreements": [
+    {
+      "id": "0x39f266c2fd9cb594798f7112ca1a3981",
+      "indexer": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+      "allocationId": "0xdc071ee7fedd6d20d12ba261c81fa46cb9dba313",
+      "tokensCollected": "0"
+    }
+  ],
+  "ticks": [
+    {
+      "id": "latest",
+      "block": "905"
+    }
+  ],
+  "network": {
+    "activeSubgraphCount": 0,
+    "indexerAllocations": [
+      {
+        "id": "0xdc071ee7fedd6d20d12ba261c81fa46cb9dba313"
+      }
+    ]
+  },
+  "version": "v79d711ba-eff8-4fa0-90ac-c07358b2a99c",
+  "gatewayTicks": [
+    {
+      "id": "latest",
+      "block": "930"
+    }
+  ],
+  "servingBoundary": {
+    "number": 925,
+    "hash": "0x8bdcac246bc0f538144986c09a463ddf93541d8584b15a9eba0a217fe9101066"
+  },
+  "payment": {
+    "id": "0x39f266c2fd9cb594798f7112ca1a3981",
+    "tokensCollected": "41666666750064",
+    "lastCollectionAt": "1796188076",
+    "collections": [
+      {
+        "id": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d14000000",
+        "tokensCollected": "41666666750064",
+        "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
+        "blockNumber": "1011"
+      }
+    ]
+  },
+  "collectionProof": {
+    "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
+    "status": "0x1",
+    "blockNumber": 1011,
+    "blockHash": "0x079af4de4f8cfdd59a0fecdafad581ee98962994635de5810ef0e4d395e7b37f",
+    "logIndex": 20,
+    "agreementId": "0x39f266c2fd9cb594798f7112ca1a3981",
+    "tokensCollected": "41666666750064",
+    "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "verifiedAt": "2026-12-02T05:07:58.021843+00:00"
+  },
+  "studioObservation": {
+    "error": null,
+    "progress": [
+      {
+        "error": null,
+        "health": "healthy",
+        "paused": false,
+        "synced": true,
+        "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+        "entityCount": "2",
+        "latestBlock": "1311",
+        "chainHeadBlock": "1311"
+      }
+    ],
+    "requestId": "01a23525-35c5-7101-bb1c-aa00e7131080",
+    "agreements": [
+      {
+        "id": "0x39f266c2fd9cb594798f7112ca1a3981",
+        "status": "ACCEPTED_ON_CHAIN",
+        "ends_at": 18446744073709550000,
+        "deadline": 1796188560,
+        "indexer_id": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+        "indexer_url": "http://indexer-service:7601/",
+        "indexing_request_id": "01a23525-35c5-7101-bb1c-aa00e7131080"
+      }
+    ],
+    "eventError": null,
+    "eventEvidence": {
+      "state": "accepted",
+      "progress": [
+        {
+          "error": null,
+          "health": "healthy",
+          "paused": false,
+          "synced": true,
+          "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+          "entityCount": "2",
+          "latestBlock": "1311",
+          "chainHeadBlock": "1311"
+        }
+      ],
+      "timestamp": 1796187970849,
+      "agreements": [
+        {
+          "id": "0x39f266c2fd9cb594798f7112ca1a3981",
+          "url": "http://indexer-service:7601",
+          "payer": "0x3347B4d90ebe72BeFb30444C9966B2B990aE9FcB",
+          "endsAt": "18446744073709551615",
+          "indexerId": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3"
+        }
+      ]
+    },
+    "requestStatus": "OPEN",
+    "observedTargetCount": 1
+  },
+  "indexerStatus": [
+    {
+      "subgraph": "QmWrPFvHAszaq1ZFx7ZERAvefP9nwtFNadJTLHGVeCTZXK",
+      "health": "healthy",
+      "synced": true,
+      "paused": false,
+      "entityCount": "2",
+      "chains": [
+        {
+          "latestBlock": {
+            "number": "1312"
+          },
+          "chainHeadBlock": {
+            "number": "1311"
+          }
+        }
+      ]
+    }
+  ],
+  "feedbackFailures": [],
+  "observationMetadata": {
+    "observedAt": "2026-12-02T05:13:00.803+00:00",
+    "submittedAt": "2026-12-02T05:06:00.770871+00:00",
+    "submittedCount": 1,
+    "lastError": null,
+    "requestId": "01a23525-35c5-7101-bb1c-aa00e7131080"
+  },
+  "restart": {
+    "kind": "controlled",
+    "beforeHead": {
+      "number": 1355,
+      "hash": "0x2620ef3a5b10118b0727dcc19f94e9ea115ecc0319b3ffaa6948686e69fc6ebb"
+    },
+    "historicalBlock": 1335,
+    "historicalHash": "0x847fc81acd7cd7fecac94d9e4903c4e0f2fd15a9257a741f0489af22f943a63e",
+    "historicalBalance": "0x21e19e0c9bab2400000",
+    "postRestartBoundary": {
+      "number": 1356,
+      "hash": "0x8d5c9e0ef67e3714a1ecb9fbbb824f833679ec01eabbc9be9ebce53980841822"
+    },
+    "indexedAfterRestart": {
+      "id": "latest",
+      "block": "1370"
+    },
+    "indexedBlock": {
+      "number": 1370,
+      "hash": "0x31980eea2765b111a52300ba7beae2dc45d4d26369f410ab1c1a861df482f106"
+    },
+    "collectionProof": {
+      "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
+      "status": "0x1",
+      "blockNumber": 1011,
+      "blockHash": "0x079af4de4f8cfdd59a0fecdafad581ee98962994635de5810ef0e4d395e7b37f",
+      "logIndex": 20,
+      "agreementId": "0x39f266c2fd9cb594798f7112ca1a3981",
+      "tokensCollected": "41666666750064",
+      "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "verifiedAt": "2026-12-02T05:16:45.235081+00:00"
+    }
+  },
+  "runtimeResume": {
+    "status": "pass",
+    "startedAt": "2026-12-02T05:17:11.036984+00:00",
+    "runtimeServices": 22,
+    "unchangedInitializationJobs": 8,
+    "stopExitCodes": {
+      "block-oracle": 143,
+      "chain": 0,
+      "dipper": 0,
+      "dips-config": 0,
+      "dips-indexer-ready": 0,
+      "dips-topics": 0,
+      "dips-volume-init": 0,
+      "gateway": 0,
+      "graph-contracts": 0,
+      "graph-node": 143,
+      "graph-tally-aggregator": 0,
+      "graph-tally-escrow-manager": 1,
+      "iisa": 143,
+      "iisa-cronjob": 0,
+      "indexer-agent": 143,
+      "indexer-service": 0,
+      "ipfs": 0,
+      "postgres": 0,
+      "redpanda": 0,
+      "studio-api": 0,
+      "studio-cron": 0,
+      "studio-deployment-router": 137,
+      "studio-dips-consumer": 0,
+      "studio-migrate": 0,
+      "studio-query-proxy": 137,
+      "studio-redis": 0,
+      "studio-ui": 143,
+      "subgraph-deploy": 0,
+      "tap-agent": 0,
+      "victorialogs": 0
+    },
+    "collectionProof": {
+      "transactionHash": "0x49ca63b4226b4e0ba099a5e519bf011a1f9cfcd59a487033d887ec52a96d738d",
+      "status": "0x1",
+      "blockNumber": 1011,
+      "blockHash": "0x079af4de4f8cfdd59a0fecdafad581ee98962994635de5810ef0e4d395e7b37f",
+      "logIndex": 20,
+      "agreementId": "0x39f266c2fd9cb594798f7112ca1a3981",
+      "tokensCollected": "41666666750064",
+      "service": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "verifiedAt": "2026-12-02T05:18:48.479565+00:00"
+    },
+    "finishedAt": "2026-12-02T05:18:48.479580+00:00",
+    "gatewayTicks": [
+      {
+        "id": "latest",
+        "block": "1505"
+      }
+    ],
+    "servingBoundary": {
+      "number": 1503,
+      "hash": "0x66acfea8073e6002746f8f430afc1ff76bbc16196f50f871c83eadc691ba5610"
+    },
+    "studioUiHttpStatus": 200
+  },
+  "runtimeImages": {
+    "block-oracle": {
+      "imageId": "sha256:70783a97ccbb2f9ca5806ac483f4a6dab5f5b93271f048221d39dd3459bb6512",
+      "configuredImage": "local-network-dips-samuel-block-oracle"
+    },
+    "chain": {
+      "imageId": "sha256:106183019c18e86cf95fef53c40f19fd2e82e240d244819b3f6bddc88bfbc0e8",
+      "configuredImage": "local-network-dips-samuel-chain"
+    },
+    "dipper": {
+      "imageId": "sha256:c80ebddfaa0426b673af963c4dd090b5c18ca607eb43d914a510932bed5156d4",
+      "configuredImage": "local-network-dips-dipper:local"
+    },
+    "dips-config": {
+      "imageId": "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "configuredImage": "python:3.12-slim"
+    },
+    "dips-indexer-ready": {
+      "imageId": "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "configuredImage": "python:3.12-slim"
+    },
+    "dips-topics": {
+      "imageId": "sha256:92956c7a7c17796e1bcdae56902bb13e6b7b966259387c2e26e5952378305237",
+      "configuredImage": "docker.redpanda.com/redpandadata/redpanda:v23.3.5"
+    },
+    "dips-volume-init": {
+      "imageId": "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "configuredImage": "python:3.12-slim"
+    },
+    "gateway": {
+      "imageId": "sha256:8c326f95ec848718b22f3e04f5d23845cb9c182ff1677c4928854404f46de7d6",
+      "configuredImage": "local-network-dips-samuel-gateway"
+    },
+    "graph-contracts": {
+      "imageId": "sha256:6abe1884eebc1e54579541c3401ad4ae5ad7c45a90014b149d26eac1cc20fdcd",
+      "configuredImage": "local-network-dips-contracts:local"
+    },
+    "graph-node": {
+      "imageId": "sha256:0c116498750c825774ef934ed3592426f8b95b6283741d7726528172ed73b99a",
+      "configuredImage": "local-network-dips-samuel-graph-node"
+    },
+    "graph-tally-aggregator": {
+      "imageId": "sha256:96986fed3cb77f4533f9780f7127d4e123fe8654aba3a3375947cf001338df66",
+      "configuredImage": "local-network-dips-samuel-graph-tally-aggregator"
+    },
+    "graph-tally-escrow-manager": {
+      "imageId": "sha256:f89f057a8c4a95a3245d332861af365c9af2bf1ceb10b3993746be67ac1e3cee",
+      "configuredImage": "local-network-dips-samuel-graph-tally-escrow-manager"
+    },
+    "iisa": {
+      "imageId": "sha256:f3e81d3c8596436f47a7f75ce10c34f0679f3dadb617d407845962aae605e817",
+      "configuredImage": "local-network-dips-iisa:local"
+    },
+    "iisa-cronjob": {
+      "imageId": "sha256:21cb295965ed750afaaa70bc200ed4fa6d84b08bd3706566036e240d6ca7d6a9",
+      "configuredImage": "local-network-dips-iisa-scoring:local"
+    },
+    "indexer-agent": {
+      "imageId": "sha256:c814e45faf23a5a58d62e15e941e1b55703202cc4717d636671d8fa6dbbc4bcc",
+      "configuredImage": "local-network-dips-samuel-indexer-agent"
+    },
+    "indexer-service": {
+      "imageId": "sha256:77e2718a7765b218507df15431bf26f1c476c9a4e18ff3736fc6ad7585873126",
+      "configuredImage": "local-network-dips-samuel-indexer-service"
+    },
+    "ipfs": {
+      "imageId": "sha256:1877e3657904a5ef5fbcc36fd72e929b336080c12fd1607199330bff4f71d420",
+      "configuredImage": "ipfs/kubo:v0.38.2"
+    },
+    "postgres": {
+      "imageId": "sha256:650b442ec4f71f47b92505de963bbc4054f8c7df0df30956aef30e27d7e4dea4",
+      "configuredImage": "postgres:17-alpine"
+    },
+    "redpanda": {
+      "imageId": "sha256:92956c7a7c17796e1bcdae56902bb13e6b7b966259387c2e26e5952378305237",
+      "configuredImage": "docker.redpanda.com/redpandadata/redpanda:v23.3.5"
+    },
+    "studio-api": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-cron": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-deployment-router": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-dips-consumer": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-migrate": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-query-proxy": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "studio-redis": {
+      "imageId": "sha256:487efc0616382465781b8fdc3d6d1db449e6fd80ae23bf48432a2da6b6929908",
+      "configuredImage": "redis:7-alpine"
+    },
+    "studio-ui": {
+      "imageId": "sha256:2362218e9317d16bd334b0cfad2e030dceeba06e019582e3773388c96167042d",
+      "configuredImage": "local-network-dips-studio:base"
+    },
+    "subgraph-deploy": {
+      "imageId": "sha256:48b3bd72df27ee2adf070f498b6e9fcca355ae81bdd72fd4c173ac881ef8c9b3",
+      "configuredImage": "local-network-dips-samuel-subgraph-deploy"
+    },
+    "tap-agent": {
+      "imageId": "sha256:b9dbab9f3baa79d9fc28ed2389734bb67dfbe78aad7ca65bb8ed73f9edc3963c",
+      "configuredImage": "local-network-dips-samuel-tap-agent"
+    },
+    "victorialogs": {
+      "imageId": "sha256:cb1bce2cdb457a90949cf4d80dff83e49b5d12a188f8f46341f75b6ddef71a51",
+      "configuredImage": "victoriametrics/victoria-logs:v1.52.0"
+    }
+  },
+  "finalStop": {
+    "finishedAt": "2026-12-02T05:20:14.782619+00:00",
+    "runningContainers": 0,
+    "volumesPreserved": true,
+    "exitCodes": {
+      "block-oracle": 143,
+      "chain": 0,
+      "dipper": 0,
+      "dips-config": 0,
+      "dips-indexer-ready": 0,
+      "dips-topics": 0,
+      "dips-volume-init": 0,
+      "gateway": 0,
+      "graph-contracts": 0,
+      "graph-node": 143,
+      "graph-tally-aggregator": 0,
+      "graph-tally-escrow-manager": 1,
+      "iisa": 143,
+      "iisa-cronjob": 0,
+      "indexer-agent": 143,
+      "indexer-service": 0,
+      "ipfs": 0,
+      "postgres": 0,
+      "redpanda": 0,
+      "studio-api": 0,
+      "studio-cron": 0,
+      "studio-deployment-router": 137,
+      "studio-dips-consumer": 0,
+      "studio-migrate": 0,
+      "studio-query-proxy": 137,
+      "studio-redis": 0,
+      "studio-ui": 143,
+      "subgraph-deploy": 0,
+      "tap-agent": 0,
+      "victorialogs": 0
+    },
+    "forcedKills": ["studio-deployment-router", "studio-query-proxy"],
+    "unexpectedExits": {
+      "graph-tally-escrow-manager": 1,
+      "studio-deployment-router": 137,
+      "studio-query-proxy": 137
+    }
+  },
+  "localNetwork": {
+    "baseBranch": "samuel/dips-dev-environment",
+    "baseRevision": "7912f31",
+    "branch": "feat/dips-studio-local-integration",
+    "project": "local-network-dips-samuel"
+  },
+  "bootstrap": {
+    "freshContractsAndData": true,
+    "iisaMode": "real scorer, supported degraded mode",
+    "issuanceGrtPerBlock": 100,
+    "rewardsManagerGrtPerBlock": 94,
+    "agreementManagerGrtPerBlock": 6
+  },
+  "seedValidation": {
+    "canonicalSeed": true,
+    "verifiedEmail": true,
+    "repeatPreservedAccount": true,
+    "repeatPreservedDeployKey": true,
+    "caseVariantInput": true
+  },
+  "validation": {
+    "pythonTests": 64,
+    "seedTests": 6,
+    "focusedTestsStatus": "pass",
+    "syntaxChecks": "pass",
+    "composeValidation": "pass",
+    "reviewers": 2,
+    "reviewStatus": "no remaining blocking source findings",
+    "applicationBuilds": "combined runtime images built; Studio artifacts built from unchanged pin",
+    "baselineJustUp": "not executed"
+  },
+  "restartMemoryFix": {
+    "previousLimit": "1g",
+    "observedFailure": "OOMKilled=true, exit137 during saved-history reload",
+    "newLimit": "4g",
+    "measuredReloadGiB": 1.315,
+    "sameVolumeRecovered": true,
+    "uninterruptedRetest": "pass"
+  },
+  "limits": [
+    "one indexer",
+    "IISA degraded scores without GeoIP or representative traffic",
+    "static gateway key",
+    "three-indexer publication untested",
+    "browser wallet and lifecycle workflows untested",
+    "abrupt-crash consistency unproven",
+    "collection proof does not test long-term scheduling",
+    "forced Studio router/proxy shutdown and escrow-manager exit1",
+    "billing, Safe, Infura and production funding configuration untested",
+    "separate baseline just up not executed"
+  ],
+  "recordedAt": "2026-12-02T05:20:43.626399+00:00",
+  "loginFollowUp": {
+    "status": "pass",
+    "testedAt": "2026-12-02T13:12:45.539Z",
+    "nonce": "pass",
+    "signedLogin": "pass",
+    "sessionRestore": "pass",
+    "logout": "pass",
+    "browserWalletUi": "not tested",
+    "keyRegressionTestsPassed": 4,
+    "fix": "Generate matching P-256 keys for ES256; replace incompatible local test keys",
+    "notificationRouter": "absent; unseeded onboarding and notification reads fail"
+  },
+  "deploymentRecoveryFollowUp": {
+    "id": 2,
+    "label": "local-20261202-135827",
+    "deploymentId": "Qmbyx9kiUkBQseoagcrVMHFSqouysBVo3f6fiUbsFPBYYB",
+    "indexingMode": "dips",
+    "agreements": [
+      {
+        "id": "0xfdf0129173aebd585283d7d089f1a320",
+        "indexer": "0xf4ef6650e48d099a4972ea5b414dab86e1998bd3",
+        "allocationId": "0x6a8ddda524c7cb2f3e6d1dddfd6036aa0252297c"
+      }
+    ],
+    "indexerStatus": [
+      {
+        "subgraph": "Qmbyx9kiUkBQseoagcrVMHFSqouysBVo3f6fiUbsFPBYYB",
+        "health": "healthy",
+        "synced": true,
+        "paused": false
+      }
+    ],
+    "gatewayTicks": [
+      {
+        "id": "latest",
+        "block": "3276"
+      }
+    ],
+    "verifiedAt": "2026-12-02T14:08:42.399921+00:00",
+    "chainMemoryLimit": "16g",
+    "blockIntervalSeconds": 5,
+    "iisaPoolAuthentication": "configured and automatic retry succeeded",
+    "pythonRegressionTestsPassed": 65,
+    "note": "Earlier 4 GB limit failed in an extended session. Saved history recovered; this is not general abrupt-crash consistency proof."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "contracts": {
+    "repository": "graphprotocol/contracts",
+    "revision": "f0bd90ae3726dbb013846a1791bcb669f0e22992",
+    "base": "main"
+  },
+  "dipper": {
+    "repository": "graphprotocol/dipper",
+    "revision": "503e330cf31754ccf09d5cebf567ef09cb316b60",
+    "base": "main"
+  },
+  "indexer": {
+    "repository": "graphprotocol/indexer",
+    "revision": "07c19968ddb6846e56c5d1e18a24fbd0c648f0af",
+    "base": "main-dips"
+  },
+  "indexer-rs": {
+    "repository": "graphprotocol/indexer-rs",
+    "revision": "8ccc7d0bad805376ef96ba28fd110cc57a69eebb",
+    "base": "feat/dips-advertised-networks"
+  },
+  "gateway-x": {
+    "repository": "graphprotocol/gateway-x",
+    "revision": "c7525ae75cae163dcf61f5b8d04699d5facedc3e",
+    "base": "feat/dips-unpublished-discovery"
+  },
+  "indexing-payments-subgraph": {
+    "repository": "graphprotocol/indexing-payments-subgraph",
+    "revision": "22bd8d747793200430d4eb2239f59e303e77948d",
+    "base": "main"
+  },
+  "subgraph-dips-indexer-selection": {
+    "repository": "graphprotocol/subgraph-dips-indexer-selection",
+    "revision": "18450fd4ee05f1406a4fd0e600aa2348f3eb1798",
+    "base": "main"
+  },
+  "graph-network-subgraph": {
+    "repository": "graphprotocol/graph-network-subgraph",
+    "revision": "fd5b03bdc6078ec978a30b1f11a9c7f45ee2e33c",
+    "base": "master"
+  },
+  "subgraph-studio": {
+    "repository": "graphprotocol/subgraph-studio",
+    "revision": "b324f35989fdc729d1b42426a46dfffab54fd3df",
+    "base": "feat/dips-studio-implementation-plan"
+  }
+}
